@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semester 2 Notes Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-0: #0a0e14;
+            --bg-1: #0f1520;
+            --bg-2: #141b29;
+            --bg-3: #1b2434;
+            --primary: #7c6bff;
+            --secondary: #7dd3fc;
+            --text-0: #e7ecf5;
+            --text-1: #9fb0c9;
+            --text-2: #5d6d89;
+            --sans: 'Inter', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-0);
+            color: var(--text-0);
+            font-family: var(--sans);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ambient background effect */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(38, 50, 72, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(38, 50, 72, 0.5) 1px, transparent 1px);
+            background-size: 64px 64px;
+            opacity: 0.3;
+            mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.05em;
+        }
+
+        p.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .card {
+            background: var(--bg-1);
+            border: 1px solid var(--bg-2);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-decoration: none;
+            color: var(--text-0);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: var(--bg-2);
+            border-color: var(--bg-3);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-2);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            background: var(--bg-3);
+            transform: scale(1.1);
+        }
+
+        .card h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-1);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--mono);
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 500;
+            transition: gap 0.3s ease;
+        }
+
+        .card:hover .card-footer {
+            gap: 1rem;
+        }
+
+        .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* Specific card styles */
+        .card.dbms:hover {
+            box-shadow: 0 20px 40px -15px rgba(125, 211, 252, 0.15);
+        }
+        .card.dbms::before {
+            background: linear-gradient(90deg, #7dd3fc, #a78bfa);
+        }
+        .card.dbms .card-footer {
+            color: #7dd3fc;
+        }
+
+        .card.os:hover {
+            box-shadow: 0 20px 40px -15px rgba(124, 107, 255, 0.15);
+        }
+        .card.os::before {
+            background: linear-gradient(90deg, #7c6bff, #3f8cff);
+        }
+        .card.os .card-footer {
+            color: #7c6bff;
+        }
+
+        .card.coa:hover {
+            box-shadow: 0 20px 40px -15px rgba(90, 211, 154, 0.15);
+        }
+        .card.coa::before {
+            background: linear-gradient(90deg, #5ad39a, #facc15);
+        }
+        .card.coa .card-footer {
+            color: #5ad39a;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Semester 2 Portal</h1>
+            <p class="subtitle">Select a subject below to access the study materials and notes.</p>
+        </header>
+
+        <div class="cards-grid">
+            <!-- DBMS Card -->
+            <a href="./DBMS/index.html" class="card dbms">
+                <div class="card-icon">🗄️</div>
+                <h2>DBMS</h2>
+                <p>Database Management System notes, SQL queries, relational algebra, and schemas.</p>
+                <div class="card-footer">
+                    <span>Enter Portal</span>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <!-- OS Card -->
+            <a href="./Operating system/index.html" class="card os">
+                <div class="card-icon">💻</div>
+                <h2>Operating System</h2>
+                <p>OS concepts, process scheduling, memory management, and terminal guides.</p>
+                <div class="card-footer">
+                    <span>Enter Portal</span>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <!-- COA Card -->
+            <a href="./COA/index.html" class="card coa">
+                <div class="card-icon">🖧</div>
+                <h2>COA</h2>
+                <p>Computer Organization & Architecture, microprocessors, and logic gates.</p>
+                <div class="card-footer">
+                    <span>Enter Portal</span>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

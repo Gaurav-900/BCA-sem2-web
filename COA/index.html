@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Organization & Architecture — Study Portal</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-mark">COA</div>
+    <div class="sidebar-title">
+      <span class="title-main">Computer Org.</span>
+      <span class="title-sub">Study Notes</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-unit" data-unit="1">
+      <div class="nav-unit-header" onclick="toggleUnit(1)">
+        <span class="unit-badge">I</span>
+        <span>Boolean Algebra & Logic</span>
+        <span class="chevron">▾</span>
+      </div>
+      <ul class="nav-topics" id="topics-1">
+        <li><a href="#logic-gates" onclick="scrollTo('logic-gates')">Logic Gates</a></li>
+        <li><a href="#boolean-laws" onclick="scrollTo('boolean-laws')">Boolean Laws</a></li>
+        <li><a href="#simplification" onclick="scrollTo('simplification')">Simplification</a></li>
+        <li><a href="#mux" onclick="scrollTo('mux')">Multiplexers</a></li>
+        <li><a href="#decoders" onclick="scrollTo('decoders')">Decoders & Encoders</a></li>
+        <li><a href="#adders" onclick="scrollTo('adders')">Adders & Subtractors</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-unit" data-unit="2">
+      <div class="nav-unit-header" onclick="toggleUnit(2)">
+        <span class="unit-badge">II</span>
+        <span>Sequential Logic</span>
+        <span class="chevron">▾</span>
+      </div>
+      <ul class="nav-topics" id="topics-2">
+        <li><a href="#flipflops" onclick="scrollTo('flipflops')">Flip-Flops (SR, D, JK, T)</a></li>
+        <li><a href="#race-condition" onclick="scrollTo('race-condition')">Race Around Condition</a></li>
+        <li><a href="#master-slave" onclick="scrollTo('master-slave')">Master-Slave FF</a></li>
+        <li><a href="#rtl" onclick="scrollTo('rtl')">Register Transfer Language</a></li>
+        <li><a href="#micro-ops" onclick="scrollTo('micro-ops')">Micro-Operations</a></li>
+        <li><a href="#alu-shift" onclick="scrollTo('alu-shift')">ALU & Shift Unit</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-unit" data-unit="3">
+      <div class="nav-unit-header" onclick="toggleUnit(3)">
+        <span class="unit-badge">III</span>
+        <span>Computer Organization</span>
+        <span class="chevron">▾</span>
+      </div>
+      <ul class="nav-topics" id="topics-3">
+        <li><a href="#instr-codes" onclick="scrollTo('instr-codes')">Instruction Codes</a></li>
+        <li><a href="#registers" onclick="scrollTo('registers')">Computer Registers</a></li>
+        <li><a href="#bus-system" onclick="scrollTo('bus-system')">Common Bus System</a></li>
+        <li><a href="#instr-cycle" onclick="scrollTo('instr-cycle')">Instruction Cycle</a></li>
+        <li><a href="#addressing" onclick="scrollTo('addressing')">Addressing Modes</a></li>
+        <li><a href="#cpu-design" onclick="scrollTo('cpu-design')">CPU Design</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-unit" data-unit="4">
+      <div class="nav-unit-header" onclick="toggleUnit(4)">
+        <span class="unit-badge">IV</span>
+        <span>I/O & Memory</span>
+        <span class="chevron">▾</span>
+      </div>
+      <ul class="nav-topics" id="topics-4">
+        <li><a href="#io-interface" onclick="scrollTo('io-interface')">I/O Interfaces</a></li>
+        <li><a href="#transfer-modes" onclick="scrollTo('transfer-modes')">Transfer Modes</a></li>
+        <li><a href="#interrupts" onclick="scrollTo('interrupts')">Interrupts</a></li>
+        <li><a href="#dma" onclick="scrollTo('dma')">DMA</a></li>
+        <li><a href="#memory-hierarchy" onclick="scrollTo('memory-hierarchy')">Memory Hierarchy</a></li>
+        <li><a href="#cache" onclick="scrollTo('cache')">Cache Memory</a></li>
+        <li><a href="#virtual-mem" onclick="scrollTo('virtual-mem')">Virtual Memory</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="progress-label">Coverage</div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <div class="progress-text">4 Units · Complete Syllabus</div>
+  </div>
+</aside>
+
+<!-- Mobile hamburger -->
+<button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- Main Content -->
+<main class="main-content" id="main-content">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">University Exam Notes</div>
+    <h1 class="hero-title">Computer Organization<br><span class="hero-accent">&amp; Architecture</span></h1>
+    <p class="hero-sub">Comprehensive theory-heavy notes covering Boolean Algebra, Sequential Logic, CPU Design, Memory &amp; I/O Organization — structured for exam success.</p>
+    <div class="hero-badges">
+      <span class="badge badge-blue">4 Units</span>
+      <span class="badge badge-green">Diagrams Included</span>
+      <span class="badge badge-amber">Exam Questions</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ UNIT I ═══════════════════════ -->
+  <section class="unit-section" id="unit1">
+    <div class="unit-label"><span class="unit-num">Unit I</span> Boolean Algebra &amp; Combinatorial Logic</div>
+
+    <!-- Logic Gates -->
+    <article class="topic-card" id="logic-gates">
+      <h2 class="topic-title">Logic Gates</h2>
+
+      <div class="theory-block">
+        <h3>What is a Logic Gate?</h3>
+        <p>A <span class="def">logic gate</span> is a basic electronic circuit that performs a specific Boolean logical operation on one or more binary inputs to produce a single binary output. Logic gates are the fundamental building blocks of all digital circuits.</p>
+        <p>Each gate corresponds to a Boolean function and is implemented using transistors. Binary input/output values are represented as HIGH (1, ≈ 3.3–5V) or LOW (0, ≈ 0V).</p>
+      </div>
+
+      <h3 class="subsection-title">Basic Logic Gates — Truth Tables &amp; Symbols</h3>
+
+      <!-- AND Gate -->
+      <div class="gate-row">
+        <div class="gate-info">
+          <div class="gate-name">AND Gate</div>
+          <p>Output is HIGH only when <strong>all inputs</strong> are HIGH. Boolean expression: <code>Y = A · B</code></p>
+          <table class="truth-table">
+            <thead><tr><th>A</th><th>B</th><th>Y = A·B</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td class="out-0">0</td></tr>
+              <tr><td>0</td><td>1</td><td class="out-0">0</td></tr>
+              <tr><td>1</td><td>0</td><td class="out-0">0</td></tr>
+              <tr><td>1</td><td>1</td><td class="out-1">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gate-svg-wrap">
+          <svg viewBox="0 0 200 120" width="200" height="120">
+            <!-- AND Gate shape -->
+            <line x1="40" y1="35" x2="90" y2="35" stroke="#6366f1" stroke-width="2"/>
+            <line x1="40" y1="85" x2="90" y2="85" stroke="#6366f1" stroke-width="2"/>
+            <line x1="90" y1="20" x2="90" y2="100" stroke="#6366f1" stroke-width="2"/>
+            <path d="M90 20 Q145 20 145 60 Q145 100 90 100" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="145" y1="60" x2="175" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <text x="30" y="39" fill="#94a3b8" font-size="14" font-family="monospace">A</text>
+            <text x="30" y="89" fill="#94a3b8" font-size="14" font-family="monospace">B</text>
+            <text x="178" y="64" fill="#94a3b8" font-size="14" font-family="monospace">Y</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- OR Gate -->
+      <div class="gate-row">
+        <div class="gate-info">
+          <div class="gate-name">OR Gate</div>
+          <p>Output is HIGH when <strong>at least one input</strong> is HIGH. Boolean expression: <code>Y = A + B</code></p>
+          <table class="truth-table">
+            <thead><tr><th>A</th><th>B</th><th>Y = A+B</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td class="out-0">0</td></tr>
+              <tr><td>0</td><td>1</td><td class="out-1">1</td></tr>
+              <tr><td>1</td><td>0</td><td class="out-1">1</td></tr>
+              <tr><td>1</td><td>1</td><td class="out-1">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gate-svg-wrap">
+          <svg viewBox="0 0 200 120" width="200" height="120">
+            <line x1="40" y1="35" x2="82" y2="35" stroke="#6366f1" stroke-width="2"/>
+            <line x1="40" y1="85" x2="82" y2="85" stroke="#6366f1" stroke-width="2"/>
+            <path d="M80 20 Q95 60 80 100 Q120 100 145 60 Q120 20 80 20Z" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="145" y1="60" x2="175" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <text x="30" y="39" fill="#94a3b8" font-size="14" font-family="monospace">A</text>
+            <text x="30" y="89" fill="#94a3b8" font-size="14" font-family="monospace">B</text>
+            <text x="178" y="64" fill="#94a3b8" font-size="14" font-family="monospace">Y</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- NOT Gate -->
+      <div class="gate-row">
+        <div class="gate-info">
+          <div class="gate-name">NOT Gate (Inverter)</div>
+          <p>Inverts the input. Output is the complement. Boolean expression: <code>Y = A'</code> or <code>Ā</code></p>
+          <table class="truth-table">
+            <thead><tr><th>A</th><th>Y = A'</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td class="out-1">1</td></tr>
+              <tr><td>1</td><td class="out-0">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gate-svg-wrap">
+          <svg viewBox="0 0 200 120" width="200" height="120">
+            <line x1="40" y1="60" x2="80" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <polygon points="80,30 140,60 80,90" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <circle cx="145" cy="60" r="7" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="152" y1="60" x2="175" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <text x="25" y="64" fill="#94a3b8" font-size="14" font-family="monospace">A</text>
+            <text x="178" y="64" fill="#94a3b8" font-size="14" font-family="monospace">Y</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- NAND Gate -->
+      <div class="gate-row">
+        <div class="gate-info">
+          <div class="gate-name">NAND Gate</div>
+          <p>AND followed by NOT. Called <strong>"Universal Gate"</strong> — any Boolean function can be implemented using only NAND gates. Boolean expression: <code>Y = (A·B)'</code></p>
+          <table class="truth-table">
+            <thead><tr><th>A</th><th>B</th><th>Y=(A·B)'</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td class="out-1">1</td></tr>
+              <tr><td>0</td><td>1</td><td class="out-1">1</td></tr>
+              <tr><td>1</td><td>0</td><td class="out-1">1</td></tr>
+              <tr><td>1</td><td>1</td><td class="out-0">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gate-svg-wrap">
+          <svg viewBox="0 0 200 120" width="200" height="120">
+            <line x1="40" y1="35" x2="90" y2="35" stroke="#6366f1" stroke-width="2"/>
+            <line x1="40" y1="85" x2="90" y2="85" stroke="#6366f1" stroke-width="2"/>
+            <line x1="90" y1="20" x2="90" y2="100" stroke="#6366f1" stroke-width="2"/>
+            <path d="M90 20 Q145 20 145 60 Q145 100 90 100" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <circle cx="152" cy="60" r="7" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="159" y1="60" x2="175" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <text x="30" y="39" fill="#94a3b8" font-size="14" font-family="monospace">A</text>
+            <text x="30" y="89" fill="#94a3b8" font-size="14" font-family="monospace">B</text>
+            <text x="178" y="64" fill="#94a3b8" font-size="14" font-family="monospace">Y</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- NOR Gate -->
+      <div class="gate-row">
+        <div class="gate-info">
+          <div class="gate-name">NOR Gate</div>
+          <p>OR followed by NOT. Also a <strong>"Universal Gate"</strong>. Boolean expression: <code>Y = (A+B)'</code></p>
+          <table class="truth-table">
+            <thead><tr><th>A</th><th>B</th><th>Y=(A+B)'</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td class="out-1">1</td></tr>
+              <tr><td>0</td><td>1</td><td class="out-0">0</td></tr>
+              <tr><td>1</td><td>0</td><td class="out-0">0</td></tr>
+              <tr><td>1</td><td>1</td><td class="out-0">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gate-svg-wrap">
+          <svg viewBox="0 0 200 120" width="200" height="120">
+            <line x1="40" y1="35" x2="82" y2="35" stroke="#6366f1" stroke-width="2"/>
+            <line x1="40" y1="85" x2="82" y2="85" stroke="#6366f1" stroke-width="2"/>
+            <path d="M80 20 Q95 60 80 100 Q120 100 145 60 Q120 20 80 20Z" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <circle cx="152" cy="60" r="7" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="159" y1="60" x2="175" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <text x="30" y="39" fill="#94a3b8" font-size="14" font-family="monospace">A</text>
+            <text x="30" y="89" fill="#94a3b8" font-size="14" font-family="monospace">B</text>
+            <text x="178" y="64" fill="#94a3b8" font-size="14" font-family="monospace">Y</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- XOR Gate -->
+      <div class="gate-row">
+        <div class="gate-info">
+          <div class="gate-name">XOR Gate (Exclusive OR)</div>
+          <p>Output is HIGH when inputs are <strong>different</strong>. Key in arithmetic circuits. Boolean expression: <code>Y = A ⊕ B = A'B + AB'</code></p>
+          <table class="truth-table">
+            <thead><tr><th>A</th><th>B</th><th>Y = A⊕B</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td class="out-0">0</td></tr>
+              <tr><td>0</td><td>1</td><td class="out-1">1</td></tr>
+              <tr><td>1</td><td>0</td><td class="out-1">1</td></tr>
+              <tr><td>1</td><td>1</td><td class="out-0">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gate-svg-wrap">
+          <svg viewBox="0 0 200 120" width="200" height="120">
+            <line x1="40" y1="35" x2="82" y2="35" stroke="#6366f1" stroke-width="2"/>
+            <line x1="40" y1="85" x2="82" y2="85" stroke="#6366f1" stroke-width="2"/>
+            <path d="M80 20 Q95 60 80 100 Q120 100 145 60 Q120 20 80 20Z" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <path d="M74 20 Q89 60 74 100" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="145" y1="60" x2="175" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <text x="30" y="39" fill="#94a3b8" font-size="14" font-family="monospace">A</text>
+            <text x="30" y="89" fill="#94a3b8" font-size="14" font-family="monospace">B</text>
+            <text x="178" y="64" fill="#94a3b8" font-size="14" font-family="monospace">Y</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- XNOR Gate -->
+      <div class="gate-row">
+        <div class="gate-info">
+          <div class="gate-name">XNOR Gate</div>
+          <p>Output HIGH when inputs are <strong>same</strong>. Used as equality detector. Boolean expression: <code>Y = (A⊕B)' = AB + A'B'</code></p>
+          <table class="truth-table">
+            <thead><tr><th>A</th><th>B</th><th>Y=(A⊕B)'</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td class="out-1">1</td></tr>
+              <tr><td>0</td><td>1</td><td class="out-0">0</td></tr>
+              <tr><td>1</td><td>0</td><td class="out-0">0</td></tr>
+              <tr><td>1</td><td>1</td><td class="out-1">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gate-svg-wrap">
+          <svg viewBox="0 0 200 120" width="200" height="120">
+            <line x1="40" y1="35" x2="82" y2="35" stroke="#6366f1" stroke-width="2"/>
+            <line x1="40" y1="85" x2="82" y2="85" stroke="#6366f1" stroke-width="2"/>
+            <path d="M80 20 Q95 60 80 100 Q120 100 145 60 Q120 20 80 20Z" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <path d="M74 20 Q89 60 74 100" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <circle cx="152" cy="60" r="7" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="159" y1="60" x2="175" y2="60" stroke="#6366f1" stroke-width="2"/>
+            <text x="30" y="39" fill="#94a3b8" font-size="14" font-family="monospace">A</text>
+            <text x="30" y="89" fill="#94a3b8" font-size="14" font-family="monospace">B</text>
+            <text x="178" y="64" fill="#94a3b8" font-size="14" font-family="monospace">Y</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>NAND and NOR are called <strong>Universal Gates</strong> — any Boolean function can be realized using only NAND gates (or only NOR gates).</li>
+          <li>XOR gate output = 1 when <strong>odd number</strong> of inputs are 1 (for multi-input XOR).</li>
+          <li>NOT gate has only one input, all others can have 2+ inputs.</li>
+          <li>NAND = AND + Inverter; NOR = OR + Inverter.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Boolean Laws -->
+    <article class="topic-card" id="boolean-laws">
+      <h2 class="topic-title">Basic Laws of Boolean Algebra</h2>
+      <div class="theory-block">
+        <p><span class="def">Boolean Algebra</span> is a mathematical system for manipulating logical expressions using binary variables (0 and 1) and operators (AND, OR, NOT). Developed by George Boole in 1854, it forms the mathematical foundation of digital logic design.</p>
+      </div>
+
+      <h3 class="subsection-title">Fundamental Theorems &amp; Laws</h3>
+      <div class="laws-grid">
+        <div class="law-card">
+          <div class="law-title">Identity Laws</div>
+          <div class="law-eq"><code>A + 0 = A</code></div>
+          <div class="law-eq"><code>A · 1 = A</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Null Laws</div>
+          <div class="law-eq"><code>A + 1 = 1</code></div>
+          <div class="law-eq"><code>A · 0 = 0</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Idempotent Laws</div>
+          <div class="law-eq"><code>A + A = A</code></div>
+          <div class="law-eq"><code>A · A = A</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Complement Laws</div>
+          <div class="law-eq"><code>A + A' = 1</code></div>
+          <div class="law-eq"><code>A · A' = 0</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Double Complement</div>
+          <div class="law-eq"><code>(A')' = A</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Commutative Laws</div>
+          <div class="law-eq"><code>A + B = B + A</code></div>
+          <div class="law-eq"><code>A · B = B · A</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Associative Laws</div>
+          <div class="law-eq"><code>(A+B)+C = A+(B+C)</code></div>
+          <div class="law-eq"><code>(A·B)·C = A·(B·C)</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Distributive Laws</div>
+          <div class="law-eq"><code>A(B+C) = AB+AC</code></div>
+          <div class="law-eq"><code>A+BC = (A+B)(A+C)</code></div>
+        </div>
+        <div class="law-card law-card-wide">
+          <div class="law-title">De Morgan's Theorems ⭐</div>
+          <div class="law-eq"><code>(A + B)' = A' · B'</code></div>
+          <div class="law-eq"><code>(A · B)' = A' + B'</code></div>
+          <p style="font-size:0.82rem;color:var(--muted);margin-top:0.5rem;">Break the bar, change the sign. Most important theorem for simplification.</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Absorption Laws</div>
+          <div class="law-eq"><code>A + AB = A</code></div>
+          <div class="law-eq"><code>A(A + B) = A</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Consensus Theorem</div>
+          <div class="law-eq"><code>AB + A'C + BC = AB + A'C</code></div>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>De Morgan's theorem: <strong>"Break the bar, change the operation"</strong> — complement of sum = product of complements; complement of product = sum of complements.</li>
+          <li>The Absorption law is frequently used in simplification: A + AB = A (the AB term is absorbed).</li>
+          <li>Duality principle: every Boolean identity has a dual obtained by swapping AND↔OR and 0↔1.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Simplification -->
+    <article class="topic-card" id="simplification">
+      <h2 class="topic-title">Simplification of Boolean Expressions</h2>
+
+      <div class="theory-block">
+        <p>Simplification reduces a Boolean expression to its minimal form, minimizing the number of gates and interconnections in the resulting circuit. Two methods are commonly used:</p>
+      </div>
+
+      <h3 class="subsection-title">Karnaugh Map (K-Map) Method</h3>
+      <p>A <span class="def">Karnaugh Map (K-Map)</span> is a visual/graphical method for simplifying Boolean expressions. It is a two-dimensional representation of a truth table that allows grouping of adjacent minterms (cells with 1s) to eliminate variables.</p>
+
+      <div class="kmap-explainer">
+        <div class="kmap-rules">
+          <h4>K-Map Rules:</h4>
+          <ol>
+            <li>Groups must contain <strong>2ⁿ cells</strong> (1, 2, 4, 8, 16…)</li>
+            <li>Groups must be <strong>rectangular</strong> (squares or rectangles)</li>
+            <li>Groups <strong>wrap around</strong> edges (toroidal)</li>
+            <li>Groups can <strong>overlap</strong></li>
+            <li>Use the <strong>fewest, largest possible groups</strong></li>
+            <li>Each group of size 2ⁿ eliminates n variables</li>
+            <li>Don't-care (X) conditions can be included or excluded</li>
+          </ol>
+        </div>
+        <div class="kmap-grid-wrap">
+          <h4>2-Variable K-Map</h4>
+          <table class="kmap-table">
+            <thead><tr><th></th><th>B=0</th><th>B=1</th></tr></thead>
+            <tbody>
+              <tr><th>A=0</th><td>m₀</td><td>m₁</td></tr>
+              <tr><th>A=1</th><td>m₂</td><td>m₃</td></tr>
+            </tbody>
+          </table>
+          <h4 style="margin-top:1rem;">3-Variable K-Map</h4>
+          <table class="kmap-table">
+            <thead><tr><th>A\BC</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+            <tbody>
+              <tr><th>0</th><td>m₀</td><td>m₁</td><td>m₃</td><td>m₂</td></tr>
+              <tr><th>1</th><td>m₄</td><td>m₅</td><td>m₇</td><td>m₆</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">Worked Example</div>
+        <p>Simplify: <code>F(A,B,C) = Σ(1,3,5,7)</code></p>
+        <table class="kmap-table" style="max-width:300px;margin:1rem 0;">
+          <thead><tr><th>A\BC</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead>
+          <tbody>
+            <tr><th>0</th><td>0</td><td class="kmap-1">1</td><td class="kmap-1">1</td><td>0</td></tr>
+            <tr><th>1</th><td>0</td><td class="kmap-1">1</td><td class="kmap-1">1</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>Group all four 1s (column BC=01 and BC=11) → eliminates A and B → Result: <code>F = C</code></p>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>SOP (Sum of Products) → group 1s; POS (Product of Sums) → group 0s.</li>
+          <li>Prime Implicant: largest possible group of 1s.</li>
+          <li>Essential Prime Implicant: covers at least one minterm not covered by any other prime implicant.</li>
+          <li>4-variable K-map has 16 cells; corner cells are adjacent!</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Multiplexers -->
+    <article class="topic-card" id="mux">
+      <h2 class="topic-title">Multiplexers (MUX)</h2>
+      <div class="theory-block">
+        <p>A <span class="def">Multiplexer (MUX)</span> is a combinational circuit that selects one of many input data lines and routes it to a single output line based on select lines. It is also called a <strong>data selector</strong>.</p>
+        <p>An n-to-1 MUX has: n data inputs, 1 output, and log₂(n) select lines.</p>
+      </div>
+
+      <h3 class="subsection-title">4-to-1 MUX</h3>
+      <!-- Circuit diagram -->
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 520 280" width="100%" style="max-width:520px;">
+          <!-- MUX body -->
+          <polygon points="180,30 320,80 320,200 180,250" fill="none" stroke="#6366f1" stroke-width="2"/>
+          <!-- Input lines I0-I3 -->
+          <line x1="80" y1="70" x2="180" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="80" y1="113" x2="180" y2="113" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="80" y1="167" x2="180" y2="167" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="80" y1="210" x2="180" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="55" y="74" fill="#94a3b8" font-size="13" font-family="monospace">I₀</text>
+          <text x="55" y="117" fill="#94a3b8" font-size="13" font-family="monospace">I₁</text>
+          <text x="55" y="171" fill="#94a3b8" font-size="13" font-family="monospace">I₂</text>
+          <text x="55" y="214" fill="#94a3b8" font-size="13" font-family="monospace">I₃</text>
+          <!-- Output -->
+          <line x1="320" y1="140" x2="420" y2="140" stroke="#10b981" stroke-width="2"/>
+          <text x="425" y="144" fill="#10b981" font-size="13" font-family="monospace">Y</text>
+          <!-- Select lines -->
+          <line x1="225" y1="250" x2="225" y2="310" stroke="#f59e0b" stroke-width="1.5"/>
+          <line x1="265" y1="250" x2="265" y2="310" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="210" y="328" fill="#f59e0b" font-size="13" font-family="monospace">S₁</text>
+          <text x="250" y="328" fill="#f59e0b" font-size="13" font-family="monospace">S₀</text>
+          <!-- MUX label -->
+          <text x="215" y="145" fill="#6366f1" font-size="18" font-weight="bold" font-family="monospace">MUX</text>
+          <text x="204" y="168" fill="#94a3b8" font-size="12" font-family="monospace">4-to-1</text>
+        </svg>
+      </div>
+
+      <p>The 4-to-1 MUX equation: <code>Y = S₁'S₀'·I₀ + S₁'S₀·I₁ + S₁S₀'·I₂ + S₁S₀·I₃</code></p>
+
+      <table class="truth-table" style="max-width:300px;">
+        <thead><tr><th>S₁</th><th>S₀</th><th>Output Y</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>I₀</td></tr>
+          <tr><td>0</td><td>1</td><td>I₁</td></tr>
+          <tr><td>1</td><td>0</td><td>I₂</td></tr>
+          <tr><td>1</td><td>1</td><td>I₃</td></tr>
+        </tbody>
+      </table>
+
+      <div class="theory-block" style="margin-top:1rem;">
+        <h4>MUX as a Universal Logic Element</h4>
+        <p>A MUX can implement any Boolean function. For a function of n variables, use a 2ⁿ⁻¹-to-1 MUX. One variable is applied to select lines and the truth table values (0, 1, or complemented variable) are connected to input lines.</p>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Questions</div>
+        <ul>
+          <li>What is a multiplexer? Draw a 4-to-1 MUX and write its Boolean expression.</li>
+          <li>Implement the function F(A,B,C) = Σ(1,3,5,7) using a 4-to-1 MUX.</li>
+          <li>What is the difference between MUX and DEMUX?</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Decoders & Encoders -->
+    <article class="topic-card" id="decoders">
+      <h2 class="topic-title">Decoders &amp; Encoders</h2>
+
+      <h3 class="subsection-title">Decoder</h3>
+      <div class="theory-block">
+        <p>A <span class="def">Decoder</span> is a combinational circuit that converts n binary inputs into 2ⁿ unique output lines, activating exactly one output at a time. It performs the inverse of encoding.</p>
+        <p><strong>2-to-4 Decoder:</strong> 2 inputs (A, B), 4 outputs (D₀–D₃), active-HIGH outputs.</p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <table class="truth-table">
+            <thead><tr><th>A</th><th>B</th><th>D₀</th><th>D₁</th><th>D₂</th><th>D₃</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td class="out-1">1</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td class="out-1">1</td><td>0</td><td>0</td></tr>
+              <tr><td>1</td><td>0</td><td>0</td><td>0</td><td class="out-1">1</td><td>0</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="out-1">1</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--muted);">Equations: D₀=A'B', D₁=A'B, D₂=AB', D₃=AB</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 200" width="240" height="200">
+            <!-- Decoder box -->
+            <rect x="80" y="20" width="100" height="160" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="130" y="105" text-anchor="middle" fill="#6366f1" font-size="14" font-weight="bold" font-family="monospace">2×4</text>
+            <text x="130" y="122" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">Decoder</text>
+            <!-- Inputs -->
+            <line x1="20" y1="70" x2="80" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="20" y1="130" x2="80" y2="130" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="10" y="74" fill="#94a3b8" font-size="12" font-family="monospace">A</text>
+            <text x="10" y="134" fill="#94a3b8" font-size="12" font-family="monospace">B</text>
+            <!-- Outputs -->
+            <line x1="180" y1="40" x2="230" y2="40" stroke="#10b981" stroke-width="1.5"/>
+            <line x1="180" y1="80" x2="230" y2="80" stroke="#10b981" stroke-width="1.5"/>
+            <line x1="180" y1="120" x2="230" y2="120" stroke="#10b981" stroke-width="1.5"/>
+            <line x1="180" y1="160" x2="230" y2="160" stroke="#10b981" stroke-width="1.5"/>
+            <text x="232" y="44" fill="#10b981" font-size="11" font-family="monospace">D₀</text>
+            <text x="232" y="84" fill="#10b981" font-size="11" font-family="monospace">D₁</text>
+            <text x="232" y="124" fill="#10b981" font-size="11" font-family="monospace">D₂</text>
+            <text x="232" y="164" fill="#10b981" font-size="11" font-family="monospace">D₃</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Encoder</h3>
+      <div class="theory-block">
+        <p>An <span class="def">Encoder</span> is the inverse of a decoder. It has 2ⁿ input lines and n output lines. Only one input is active (HIGH) at a time, and it generates an n-bit binary code.</p>
+        <p><strong>Priority Encoder:</strong> When multiple inputs are simultaneously active, the highest-priority (highest-numbered) input is encoded. Includes a valid (V) output to indicate a valid input.</p>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>Decoder: n inputs → 2ⁿ outputs (one-hot encoding).</li>
+          <li>Encoder: 2ⁿ inputs → n outputs (binary encoding).</li>
+          <li>Priority Encoder resolves simultaneous active inputs by priority order.</li>
+          <li>Decoders are used in memory chip selection (address decoding).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Adders and Subtractors -->
+    <article class="topic-card" id="adders">
+      <h2 class="topic-title">Adders &amp; Subtractors</h2>
+
+      <h3 class="subsection-title">Half Adder</h3>
+      <div class="theory-block">
+        <p>A <span class="def">Half Adder</span> adds two single binary bits (A and B) and produces a Sum (S) and a Carry-out (C). It does <strong>not</strong> accept a carry-in, hence "half".</p>
+        <p>Boolean expressions: <code>S = A ⊕ B</code> &nbsp;&nbsp; <code>C = A · B</code></p>
+      </div>
+
+      <div class="two-col">
+        <table class="truth-table">
+          <thead><tr><th>A</th><th>B</th><th>Sum S</th><th>Carry C</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <svg viewBox="0 0 300 160" width="300" height="160">
+            <!-- XOR gate for Sum -->
+            <text x="5" y="70" fill="#94a3b8" font-size="13" font-family="monospace">A</text>
+            <text x="5" y="120" fill="#94a3b8" font-size="13" font-family="monospace">B</text>
+            <!-- XOR -->
+            <line x1="25" y1="65" x2="72" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="25" y1="115" x2="72" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M70 48 Q85 90 70 130 Q110 130 135 90 Q110 48 70 48Z" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <path d="M64 48 Q79 90 64 130" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="135" y1="90" x2="175" y2="90" stroke="#10b981" stroke-width="1.5"/>
+            <text x="178" y="94" fill="#10b981" font-size="12" font-family="monospace">S</text>
+            <!-- AND gate below -->
+            <line x1="25" y1="65" x2="25" y2="150" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3"/>
+            <line x1="25" y1="150" x2="200" y2="150" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="25" y1="115" x2="25" y2="170" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3"/>
+            <line x1="25" y1="170" x2="200" y2="170" stroke="#94a3b8" stroke-width="1"/>
+            <!-- AND body -->
+            <line x1="200" y1="142" x2="200" y2="178" stroke="#6366f1" stroke-width="2"/>
+            <path d="M200 142 Q228 142 228 160 Q228 178 200 178" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <line x1="228" y1="160" x2="255" y2="160" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="258" y="164" fill="#f59e0b" font-size="12" font-family="monospace">C</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Full Adder</h3>
+      <div class="theory-block">
+        <p>A <span class="def">Full Adder</span> adds three binary bits: A, B, and Carry-in (Cᵢₙ). It produces Sum (S) and Carry-out (Cₒᵤₜ). It is used in multi-bit adder chains.</p>
+        <p>Boolean expressions:<br>
+        <code>S = A ⊕ B ⊕ Cᵢₙ</code><br>
+        <code>Cₒᵤₜ = AB + Cᵢₙ(A ⊕ B)</code></p>
+      </div>
+
+      <table class="truth-table">
+        <thead><tr><th>A</th><th>B</th><th>Cᵢₙ</th><th>Sum S</th><th>Cₒᵤₜ</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title">Parallel Binary Adder</h3>
+      <div class="theory-block">
+        <p>A <span class="def">Parallel Binary Adder</span> (also called Ripple Carry Adder) chains multiple Full Adders to add multi-bit numbers simultaneously (in parallel). The carry propagates (ripples) from the LSB to the MSB.</p>
+        <p><strong>Disadvantage:</strong> Ripple carry delay — each stage must wait for the carry from the previous stage.</p>
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 600 160" width="100%" style="max-width:600px;">
+          <!-- 4 Full Adders -->
+          <g>
+            <!-- FA0 (LSB) -->
+            <rect x="30" y="40" width="80" height="80" rx="6" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="70" y="78" text-anchor="middle" fill="#6366f1" font-size="11" font-family="monospace">FA</text>
+            <text x="70" y="92" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">bit0</text>
+            <line x1="30" y1="55" x2="10" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="2" y="59" fill="#94a3b8" font-size="9" font-family="monospace">A₀</text>
+            <line x1="30" y1="75" x2="10" y2="75" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="2" y="79" fill="#94a3b8" font-size="9" font-family="monospace">B₀</text>
+            <line x1="30" y1="95" x2="10" y2="95" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="1" y="99" fill="#f59e0b" font-size="9" font-family="monospace">C₋₁</text>
+            <line x1="70" y1="120" x2="70" y2="145" stroke="#10b981" stroke-width="1.5"/>
+            <text x="65" y="158" fill="#10b981" font-size="9" font-family="monospace">S₀</text>
+            <!-- Carry out -->
+            <line x1="110" y1="95" x2="155" y2="95" stroke="#f59e0b" stroke-width="1.5"/>
+          </g>
+          <g>
+            <!-- FA1 -->
+            <rect x="160" y="40" width="80" height="80" rx="6" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="200" y="78" text-anchor="middle" fill="#6366f1" font-size="11" font-family="monospace">FA</text>
+            <text x="200" y="92" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">bit1</text>
+            <line x1="160" y1="55" x2="140" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="130" y="59" fill="#94a3b8" font-size="9" font-family="monospace">A₁</text>
+            <line x1="160" y1="75" x2="140" y2="75" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="130" y="79" fill="#94a3b8" font-size="9" font-family="monospace">B₁</text>
+            <line x1="200" y1="120" x2="200" y2="145" stroke="#10b981" stroke-width="1.5"/>
+            <text x="195" y="158" fill="#10b981" font-size="9" font-family="monospace">S₁</text>
+            <line x1="240" y1="95" x2="285" y2="95" stroke="#f59e0b" stroke-width="1.5"/>
+          </g>
+          <g>
+            <!-- FA2 -->
+            <rect x="290" y="40" width="80" height="80" rx="6" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="330" y="78" text-anchor="middle" fill="#6366f1" font-size="11" font-family="monospace">FA</text>
+            <text x="330" y="92" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">bit2</text>
+            <line x1="290" y1="55" x2="270" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="260" y="59" fill="#94a3b8" font-size="9" font-family="monospace">A₂</text>
+            <line x1="290" y1="75" x2="270" y2="75" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="260" y="79" fill="#94a3b8" font-size="9" font-family="monospace">B₂</text>
+            <line x1="330" y1="120" x2="330" y2="145" stroke="#10b981" stroke-width="1.5"/>
+            <text x="325" y="158" fill="#10b981" font-size="9" font-family="monospace">S₂</text>
+            <line x1="370" y1="95" x2="415" y2="95" stroke="#f59e0b" stroke-width="1.5"/>
+          </g>
+          <g>
+            <!-- FA3 -->
+            <rect x="420" y="40" width="80" height="80" rx="6" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="460" y="78" text-anchor="middle" fill="#6366f1" font-size="11" font-family="monospace">FA</text>
+            <text x="460" y="92" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">bit3</text>
+            <line x1="420" y1="55" x2="400" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="390" y="59" fill="#94a3b8" font-size="9" font-family="monospace">A₃</text>
+            <line x1="420" y1="75" x2="400" y2="75" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="390" y="79" fill="#94a3b8" font-size="9" font-family="monospace">B₃</text>
+            <line x1="460" y1="120" x2="460" y2="145" stroke="#10b981" stroke-width="1.5"/>
+            <text x="455" y="158" fill="#10b981" font-size="9" font-family="monospace">S₃</text>
+            <line x1="500" y1="95" x2="545" y2="95" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="547" y="99" fill="#f59e0b" font-size="9" font-family="monospace">Cout</text>
+          </g>
+          <!-- Carry labels -->
+          <text x="127" y="88" fill="#f59e0b" font-size="9" font-family="monospace">C₀</text>
+          <text x="257" y="88" fill="#f59e0b" font-size="9" font-family="monospace">C₁</text>
+          <text x="387" y="88" fill="#f59e0b" font-size="9" font-family="monospace">C₂</text>
+        </svg>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>Half Adder has 2 inputs, Full Adder has 3 inputs (includes carry-in).</li>
+          <li>n-bit parallel adder requires n Full Adders chained together.</li>
+          <li>Ripple carry delay = n × (gate delay of one full adder).</li>
+          <li>Look-Ahead Carry Adder (CLA) eliminates ripple delay by computing carries simultaneously.</li>
+          <li>Subtractor: B-bit subtraction = A + 2's complement of B = A + B' + 1 (using adder with Cᵢₙ=1).</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══════════════════════════════════════ UNIT II ══════════════════════ -->
+  <section class="unit-section" id="unit2">
+    <div class="unit-label"><span class="unit-num">Unit II</span> Sequential Logic &amp; Register Transfer</div>
+
+    <!-- Flip-Flops -->
+    <article class="topic-card" id="flipflops">
+      <h2 class="topic-title">Flip-Flops</h2>
+      <div class="theory-block">
+        <p>A <span class="def">Flip-Flop (FF)</span> is a bistable multivibrator — a sequential circuit element that can store one bit of information indefinitely. Unlike combinational circuits, flip-flops have memory; the output depends on both current inputs and previous state.</p>
+        <p><strong>Key terms:</strong> Q = current state (output), Q⁺ or Q(t+1) = next state, CLK = clock signal.</p>
+      </div>
+
+      <h3 class="subsection-title">SR Flip-Flop (Set-Reset)</h3>
+      <div class="two-col">
+        <div>
+          <p>The <span class="def">SR Flip-Flop</span> has two inputs: S (Set) and R (Reset). Set makes Q=1; Reset makes Q=0. The state S=R=1 is <strong>forbidden/invalid</strong> (indeterminate state).</p>
+          <table class="truth-table">
+            <thead><tr><th>S</th><th>R</th><th>Q(t+1)</th><th>Remarks</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>Q(t)</td><td>No change</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+              <tr><td>1</td><td>1</td><td>?</td><td class="out-0">Forbidden!</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:0.5rem;font-size:0.85rem;">Characteristic equation: <code>Q(t+1) = S + R'Q</code>, constraint: <code>SR = 0</code></p>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 180" width="240" height="180">
+            <rect x="70" y="30" width="100" height="120" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="120" y="90" text-anchor="middle" fill="#6366f1" font-size="16" font-weight="bold" font-family="monospace">SR</text>
+            <text x="120" y="108" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">Flip-Flop</text>
+            <!-- Inputs -->
+            <line x1="15" y1="60" x2="70" y2="60" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="5" y="64" fill="#94a3b8" font-size="13" font-family="monospace">S</text>
+            <line x1="15" y1="120" x2="70" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="5" y="124" fill="#94a3b8" font-size="13" font-family="monospace">R</text>
+            <!-- Clock -->
+            <line x1="120" y1="150" x2="120" y2="180" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="110" y="195" fill="#f59e0b" font-size="12" font-family="monospace">CLK</text>
+            <!-- Outputs -->
+            <line x1="170" y1="60" x2="225" y2="60" stroke="#10b981" stroke-width="1.5"/>
+            <text x="228" y="64" fill="#10b981" font-size="13" font-family="monospace">Q</text>
+            <line x1="170" y1="120" x2="225" y2="120" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="228" y="124" fill="#ef4444" font-size="13" font-family="monospace">Q'</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">D Flip-Flop (Data/Delay)</h3>
+      <div class="two-col">
+        <div>
+          <p>The <span class="def">D Flip-Flop</span> eliminates the forbidden state of SR FF by tying R = S'. The output follows the input D at the clock edge. Used for data storage and registers.</p>
+          <table class="truth-table">
+            <thead><tr><th>D</th><th>Q(t+1)</th><th>Remarks</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>Reset</td></tr>
+              <tr><td>1</td><td>1</td><td>Set</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:0.5rem;font-size:0.85rem;">Characteristic equation: <code>Q(t+1) = D</code></p>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 180" width="240" height="180">
+            <rect x="70" y="30" width="100" height="120" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="120" y="95" text-anchor="middle" fill="#6366f1" font-size="20" font-weight="bold" font-family="monospace">D</text>
+            <text x="120" y="113" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">Flip-Flop</text>
+            <line x1="15" y1="90" x2="70" y2="90" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="5" y="94" fill="#94a3b8" font-size="13" font-family="monospace">D</text>
+            <line x1="120" y1="150" x2="120" y2="180" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="110" y="195" fill="#f59e0b" font-size="12" font-family="monospace">CLK</text>
+            <line x1="170" y1="60" x2="225" y2="60" stroke="#10b981" stroke-width="1.5"/>
+            <text x="228" y="64" fill="#10b981" font-size="13" font-family="monospace">Q</text>
+            <line x1="170" y1="120" x2="225" y2="120" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="228" y="124" fill="#ef4444" font-size="13" font-family="monospace">Q'</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">JK Flip-Flop</h3>
+      <div class="two-col">
+        <div>
+          <p>The <span class="def">JK Flip-Flop</span> is an improvement over the SR FF. It eliminates the forbidden state: when J=K=1, the output <strong>toggles</strong> (complements). The JK FF is the most versatile and widely used flip-flop.</p>
+          <table class="truth-table">
+            <thead><tr><th>J</th><th>K</th><th>Q(t+1)</th><th>Operation</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>Q(t)</td><td>No change</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+              <tr><td>1</td><td>1</td><td>Q'(t)</td><td class="out-1">Toggle!</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:0.5rem;font-size:0.85rem;">Characteristic equation: <code>Q(t+1) = JQ' + K'Q</code></p>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 180" width="240" height="180">
+            <rect x="70" y="30" width="100" height="120" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="120" y="90" text-anchor="middle" fill="#6366f1" font-size="16" font-weight="bold" font-family="monospace">JK</text>
+            <text x="120" y="108" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">Flip-Flop</text>
+            <line x1="15" y1="60" x2="70" y2="60" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="5" y="64" fill="#94a3b8" font-size="13" font-family="monospace">J</text>
+            <line x1="15" y1="120" x2="70" y2="120" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="5" y="124" fill="#94a3b8" font-size="13" font-family="monospace">K</text>
+            <line x1="120" y1="150" x2="120" y2="180" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="110" y="195" fill="#f59e0b" font-size="12" font-family="monospace">CLK</text>
+            <line x1="170" y1="60" x2="225" y2="60" stroke="#10b981" stroke-width="1.5"/>
+            <text x="228" y="64" fill="#10b981" font-size="13" font-family="monospace">Q</text>
+            <line x1="170" y1="120" x2="225" y2="120" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="228" y="124" fill="#ef4444" font-size="13" font-family="monospace">Q'</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">T Flip-Flop (Toggle)</h3>
+      <div class="two-col">
+        <div>
+          <p>The <span class="def">T Flip-Flop</span> is derived from the JK FF by connecting J=K=T. When T=1, output toggles; when T=0, output remains unchanged. Used in counters.</p>
+          <table class="truth-table">
+            <thead><tr><th>T</th><th>Q(t+1)</th><th>Operation</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>Q(t)</td><td>No change</td></tr>
+              <tr><td>1</td><td>Q'(t)</td><td>Toggle</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:0.5rem;font-size:0.85rem;">Characteristic equation: <code>Q(t+1) = T ⊕ Q</code></p>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 180" width="240" height="180">
+            <rect x="70" y="30" width="100" height="120" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="120" y="95" text-anchor="middle" fill="#6366f1" font-size="20" font-weight="bold" font-family="monospace">T</text>
+            <text x="120" y="113" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">Flip-Flop</text>
+            <line x1="15" y1="90" x2="70" y2="90" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="5" y="94" fill="#94a3b8" font-size="13" font-family="monospace">T</text>
+            <line x1="120" y1="150" x2="120" y2="180" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="110" y="195" fill="#f59e0b" font-size="12" font-family="monospace">CLK</text>
+            <line x1="170" y1="60" x2="225" y2="60" stroke="#10b981" stroke-width="1.5"/>
+            <text x="228" y="64" fill="#10b981" font-size="13" font-family="monospace">Q</text>
+            <line x1="170" y1="120" x2="225" y2="120" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="228" y="124" fill="#ef4444" font-size="13" font-family="monospace">Q'</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Race condition & Master-Slave -->
+    <article class="topic-card" id="race-condition">
+      <h2 class="topic-title">Race Around Condition &amp; Master-Slave FF</h2>
+
+      <div class="theory-block">
+        <h3>Race Around Condition</h3>
+        <p>The <span class="def">Race Around Condition</span> is a problem specific to level-triggered (not edge-triggered) JK Flip-Flops when J=K=1. During a single HIGH clock pulse, if the propagation delay is smaller than the clock pulse width, the output toggles <strong>multiple times</strong> within the same clock pulse — leading to an unpredictable, unstable output.</p>
+        <p><strong>Why it occurs:</strong> In a level-triggered JK FF with J=K=1, Q changes to Q', but Q' is fed back to the inputs. Since the clock is still HIGH, the FF toggles again, and again... creating a race condition.</p>
+        <p><strong>Solutions:</strong></p>
+        <ul>
+          <li>Use <strong>edge-triggered flip-flops</strong> (only respond to rising or falling edge of clock)</li>
+          <li>Use a <strong>Master-Slave Flip-Flop</strong></li>
+          <li>Ensure clock pulse width < propagation delay of FF</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="topic-card" id="master-slave">
+      <h2 class="topic-title">Master-Slave Flip-Flop</h2>
+
+      <div class="theory-block">
+        <p>A <span class="def">Master-Slave Flip-Flop</span> consists of two flip-flops connected in series: a <strong>Master FF</strong> and a <strong>Slave FF</strong>, controlled by complementary clock signals. This eliminates the race around condition.</p>
+        <p><strong>Operation:</strong></p>
+        <ul>
+          <li>When <strong>CLK = 1</strong>: Master FF is enabled (accepts inputs), Slave FF is disabled (holds previous state)</li>
+          <li>When <strong>CLK = 0</strong>: Master FF is disabled (isolated from inputs), Slave FF is enabled (copies Master's state to output)</li>
+        </ul>
+        <p>Since the Master captures input on one edge and the Slave transfers on the opposite edge, the output only changes once per complete clock cycle — eliminating the race condition.</p>
+      </div>
+
+      <!-- Master-Slave Diagram -->
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 560 180" width="100%" style="max-width:560px;">
+          <!-- Master FF -->
+          <rect x="80" y="30" width="140" height="120" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+          <text x="150" y="80" text-anchor="middle" fill="#6366f1" font-size="14" font-weight="bold" font-family="monospace">MASTER</text>
+          <text x="150" y="98" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">SR / JK FF</text>
+          <!-- Slave FF -->
+          <rect x="340" y="30" width="140" height="120" rx="8" fill="none" stroke="#10b981" stroke-width="2"/>
+          <text x="410" y="80" text-anchor="middle" fill="#10b981" font-size="14" font-weight="bold" font-family="monospace">SLAVE</text>
+          <text x="410" y="98" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">SR / JK FF</text>
+          <!-- Inputs -->
+          <line x1="20" y1="55" x2="80" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="8" y="59" fill="#94a3b8" font-size="13" font-family="monospace">J</text>
+          <line x1="20" y1="125" x2="80" y2="125" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="8" y="129" fill="#94a3b8" font-size="13" font-family="monospace">K</text>
+          <!-- Master to Slave -->
+          <line x1="220" y1="55" x2="340" y2="55" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5"/>
+          <line x1="220" y1="125" x2="340" y2="125" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5"/>
+          <!-- Output -->
+          <line x1="480" y1="55" x2="540" y2="55" stroke="#10b981" stroke-width="1.5"/>
+          <text x="543" y="59" fill="#10b981" font-size="13" font-family="monospace">Q</text>
+          <line x1="480" y1="125" x2="540" y2="125" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="543" y="129" fill="#ef4444" font-size="13" font-family="monospace">Q'</text>
+          <!-- Clock labels -->
+          <text x="150" y="160" text-anchor="middle" fill="#f59e0b" font-size="11" font-family="monospace">CLK (direct)</text>
+          <text x="410" y="160" text-anchor="middle" fill="#f59e0b" font-size="11" font-family="monospace">CLK (inverted)</text>
+        </svg>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>Race Around condition occurs in <strong>JK FF only</strong> when J=K=1 with a level-triggered clock.</li>
+          <li>Master-Slave FF solves race condition — output changes only at the trailing edge of clock.</li>
+          <li>Characteristic equations to memorize: SR: Q⁺=S+R'Q; D: Q⁺=D; JK: Q⁺=JQ'+K'Q; T: Q⁺=T⊕Q</li>
+          <li>D FF can be made from JK FF by connecting: J=D, K=D'</li>
+          <li>T FF can be made from JK FF by connecting: J=K=T</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- RTL -->
+    <article class="topic-card" id="rtl">
+      <h2 class="topic-title">Register Transfer Language (RTL)</h2>
+
+      <div class="theory-block">
+        <p><span class="def">Register Transfer Language (RTL)</span> is a symbolic notation used to describe the movement of data between registers and the operations performed on data during the transfer. It provides a concise way to describe the behavior of digital systems at the register level.</p>
+      </div>
+
+      <h3 class="subsection-title">RTL Notation</h3>
+      <div class="laws-grid">
+        <div class="law-card">
+          <div class="law-title">Register Symbol</div>
+          <div class="law-eq"><code>R1, R2, MAR, PC</code></div>
+          <p style="font-size:0.8rem;color:var(--muted);">Capital letters denote registers</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Transfer</div>
+          <div class="law-eq"><code>R2 ← R1</code></div>
+          <p style="font-size:0.8rem;color:var(--muted);">Transfer contents of R1 to R2</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Conditional Transfer</div>
+          <div class="law-eq"><code>P: R2 ← R1</code></div>
+          <p style="font-size:0.8rem;color:var(--muted);">Transfer occurs only if P=1</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Bus Transfer</div>
+          <div class="law-eq"><code>BUS ← R1<br>R2 ← BUS</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Memory Transfer (Read)</div>
+          <div class="law-eq"><code>DR ← M[AR]</code></div>
+          <p style="font-size:0.8rem;color:var(--muted);">Read from memory address in AR</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Memory Transfer (Write)</div>
+          <div class="law-eq"><code>M[AR] ← R1</code></div>
+          <p style="font-size:0.8rem;color:var(--muted);">Write R1 to memory address in AR</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Arithmetic Ops</div>
+          <div class="law-eq"><code>R1 ← R2 + R3<br>R1 ← R2 - R3</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Logic Ops</div>
+          <div class="law-eq"><code>R1 ← R2 ∧ R3<br>R1 ← R2 ∨ R3</code></div>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Shift Ops</div>
+          <div class="law-eq"><code>R1 ← shl R2<br>R1 ← shr R2</code></div>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Common Bus System</h3>
+      <div class="theory-block">
+        <p>A <span class="def">Common Bus System</span> uses a single shared bus to transfer data between all registers. Only one register can transfer data at a time — controlled by MUX select lines or tri-state buffers. The bus reduces interconnections significantly.</p>
+        <p>For n registers, a bus needs an n-to-1 MUX with log₂(n) selection lines.</p>
+      </div>
+    </article>
+
+    <!-- Micro-Operations -->
+    <article class="topic-card" id="micro-ops">
+      <h2 class="topic-title">Micro-Operations</h2>
+
+      <div class="theory-block">
+        <p>A <span class="def">Micro-Operation</span> is an elementary operation performed on data stored in registers during one clock pulse. They are the basic operations performed at the hardware level.</p>
+      </div>
+
+      <div class="laws-grid">
+        <div class="law-card">
+          <div class="law-title">Arithmetic Micro-ops</div>
+          <ul style="font-size:0.85rem;margin:0.5rem 0 0;padding-left:1rem;">
+            <li>Addition: R3 ← R1 + R2</li>
+            <li>Subtraction: R3 ← R1 - R2</li>
+            <li>Increment: R1 ← R1 + 1</li>
+            <li>Decrement: R1 ← R1 - 1</li>
+            <li>Negate: R2 ← -R1 (2's complement)</li>
+          </ul>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Logic Micro-ops</div>
+          <ul style="font-size:0.85rem;margin:0.5rem 0 0;padding-left:1rem;">
+            <li>AND: R3 ← R1 ∧ R2 (selective clear)</li>
+            <li>OR: R3 ← R1 ∨ R2 (selective set)</li>
+            <li>XOR: R3 ← R1 ⊕ R2 (selective complement)</li>
+            <li>NOT/Complement: R2 ← R1'</li>
+          </ul>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Shift Micro-ops</div>
+          <ul style="font-size:0.85rem;margin:0.5rem 0 0;padding-left:1rem;">
+            <li>Logical Shift Left (shl): MSB lost, 0 inserted at LSB</li>
+            <li>Logical Shift Right (shr): LSB lost, 0 inserted at MSB</li>
+            <li>Circular Shift Left (cil): MSB goes to LSB</li>
+            <li>Circular Shift Right (cir): LSB goes to MSB</li>
+            <li>Arithmetic Shift Right: sign bit replicated</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="topic-card" id="alu-shift">
+      <h2 class="topic-title">Arithmetic Logic Shift Unit (ALU)</h2>
+
+      <div class="theory-block">
+        <p>The <span class="def">Arithmetic Logic Shift Unit (ALSU)</span> is a combinational circuit that performs arithmetic, logic, and shift operations on binary data. It is the core computational unit of the CPU.</p>
+        <p>Operation selection is done via function select bits (S₀, S₁, ... , Sₙ). A typical 4-function ALU selects: ADD, SUB, AND, OR, XOR, NOT, shifts, etc.</p>
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 480 280" width="100%" style="max-width:480px;">
+          <!-- ALU shape -->
+          <polygon points="120,20 360,20 360,180 240,260 120,180" fill="none" stroke="#6366f1" stroke-width="2"/>
+          <text x="240" y="120" text-anchor="middle" fill="#6366f1" font-size="22" font-weight="bold" font-family="monospace">ALU</text>
+          <text x="240" y="145" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="monospace">Arithmetic Logic</text>
+          <text x="240" y="162" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="monospace">Shift Unit</text>
+          <!-- Input A -->
+          <line x1="20" y1="60" x2="120" y2="60" stroke="#94a3b8" stroke-width="2"/>
+          <text x="5" y="64" fill="#94a3b8" font-size="13" font-family="monospace">A</text>
+          <!-- Input B -->
+          <line x1="20" y1="140" x2="120" y2="140" stroke="#94a3b8" stroke-width="2"/>
+          <text x="5" y="144" fill="#94a3b8" font-size="13" font-family="monospace">B</text>
+          <!-- Function select -->
+          <line x1="240" y1="20" x2="240" y2="0" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="200" y="-5" fill="#f59e0b" font-size="11" font-family="monospace">Function Select (S₀-S₃)</text>
+          <!-- Output -->
+          <line x1="240" y1="260" x2="240" y2="295" stroke="#10b981" stroke-width="2"/>
+          <text x="215" y="308" fill="#10b981" font-size="13" font-family="monospace">Output</text>
+          <!-- Carry In/Out -->
+          <line x1="360" y1="60" x2="440" y2="60" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="443" y="64" fill="#ef4444" font-size="11" font-family="monospace">Cₒᵤₜ</text>
+          <line x1="360" y1="140" x2="440" y2="140" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="443" y="144" fill="#ef4444" font-size="11" font-family="monospace">Flags</text>
+        </svg>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>ALU performs arithmetic (add, subtract, increment), logic (AND, OR, XOR, NOT), and shift operations.</li>
+          <li>Flags generated: Zero (Z), Sign (S), Carry (C), Overflow (V).</li>
+          <li>Logical shift: fill with 0. Arithmetic right shift: fill with sign bit. Circular shift: wrap around.</li>
+          <li>RTL is used to formally describe operations at the register-transfer level.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══════════════════════════════════════ UNIT III ═════════════════════ -->
+  <section class="unit-section" id="unit3">
+    <div class="unit-label"><span class="unit-num">Unit III</span> Basic Computer Organization &amp; CPU Design</div>
+
+    <article class="topic-card" id="instr-codes">
+      <h2 class="topic-title">Instruction Codes</h2>
+      <div class="theory-block">
+        <p>An <span class="def">Instruction Code</span> is a group of bits that commands the computer to perform a specific operation. Instructions are stored in memory and fetched by the CPU for execution.</p>
+        <p>A typical instruction contains two parts:</p>
+        <ul>
+          <li><strong>Operation Code (Opcode):</strong> Specifies the operation to perform (ADD, SUB, LOAD, etc.)</li>
+          <li><strong>Address/Operand:</strong> Specifies the memory address or register containing the data</li>
+        </ul>
+      </div>
+
+      <h3 class="subsection-title">Instruction Formats</h3>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 580 220" width="100%" style="max-width:580px;">
+          <!-- Zero Address -->
+          <text x="10" y="30" fill="#94a3b8" font-size="12" font-family="monospace">Zero-Address (Stack)</text>
+          <rect x="10" y="38" width="280" height="35" rx="4" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="150" y="61" text-anchor="middle" fill="#6366f1" font-size="13" font-family="monospace">OPCODE</text>
+
+          <!-- One Address -->
+          <text x="10" y="100" fill="#94a3b8" font-size="12" font-family="monospace">One-Address</text>
+          <rect x="10" y="108" width="140" height="35" rx="4" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+          <rect x="150" y="108" width="220" height="35" rx="4" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="80" y="131" text-anchor="middle" fill="#6366f1" font-size="13" font-family="monospace">OPCODE</text>
+          <text x="260" y="131" text-anchor="middle" fill="#10b981" font-size="13" font-family="monospace">ADDRESS</text>
+
+          <!-- Two Address -->
+          <text x="10" y="165" fill="#94a3b8" font-size="12" font-family="monospace">Two-Address</text>
+          <rect x="10" y="173" width="120" height="35" rx="4" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+          <rect x="130" y="173" width="150" height="35" rx="4" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <rect x="280" y="173" width="150" height="35" rx="4" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="70" y="196" text-anchor="middle" fill="#6366f1" font-size="12" font-family="monospace">OPCODE</text>
+          <text x="205" y="196" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">ADDR 1</text>
+          <text x="355" y="196" text-anchor="middle" fill="#f59e0b" font-size="12" font-family="monospace">ADDR 2</text>
+        </svg>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">Basic Computer Instruction Format (16-bit)</div>
+        <div style="font-family:monospace;font-size:0.9rem;line-height:2;background:#0a0f1a;padding:1rem;border-radius:8px;">
+          <div style="color:#94a3b8;">Bit:  15 | 14  11 | 10  0</div>
+          <div style="color:#6366f1;">Mode: I  | Opcode | Address</div>
+          <div style="color:#94a3b8;margin-top:0.5rem;">I = 0: Direct addressing (bits 10-0 = memory address)</div>
+          <div style="color:#94a3b8;">I = 1: Indirect addressing (bits 10-0 = address of address)</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="topic-card" id="registers">
+      <h2 class="topic-title">Computer Registers</h2>
+      <div class="theory-block">
+        <p>Registers are small, fast storage locations within the CPU used to hold data during processing. A basic computer has a set of standard registers.</p>
+      </div>
+
+      <table class="truth-table" style="max-width:100%;">
+        <thead><tr><th>Register</th><th>Full Name</th><th>Size</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td><code>DR</code></td><td>Data Register</td><td>16 bits</td><td>Holds data being transferred to/from memory</td></tr>
+          <tr><td><code>AR</code></td><td>Address Register</td><td>12 bits</td><td>Holds memory address for R/W operations</td></tr>
+          <tr><td><code>AC</code></td><td>Accumulator</td><td>16 bits</td><td>Main register for ALU operations</td></tr>
+          <tr><td><code>IR</code></td><td>Instruction Register</td><td>16 bits</td><td>Holds current instruction being executed</td></tr>
+          <tr><td><code>PC</code></td><td>Program Counter</td><td>12 bits</td><td>Holds address of next instruction</td></tr>
+          <tr><td><code>TR</code></td><td>Temporary Register</td><td>16 bits</td><td>Holds temporary data during computation</td></tr>
+          <tr><td><code>INPR</code></td><td>Input Register</td><td>8 bits</td><td>Holds input character from keyboard</td></tr>
+          <tr><td><code>OUTR</code></td><td>Output Register</td><td>8 bits</td><td>Holds output character for display</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="topic-card" id="bus-system">
+      <h2 class="topic-title">Common Bus System</h2>
+      <div class="theory-block">
+        <p>The <span class="def">Common Bus</span> is a 16-bit pathway shared by all registers and memory. Only one register can place data on the bus at a time, controlled by 3-bit select lines (S₂S₁S₀) via a 7-register MUX.</p>
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 540 320" width="100%" style="max-width:540px;">
+          <!-- Bus line -->
+          <rect x="240" y="20" width="30" height="280" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+          <text x="255" y="165" text-anchor="middle" fill="#6366f1" font-size="11" font-family="monospace" transform="rotate(-90,255,165)">COMMON BUS (16-bit)</text>
+          <!-- Registers left -->
+          <rect x="60" y="30" width="100" height="35" rx="5" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="110" y="52" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">DR</text>
+          <line x1="160" y1="47" x2="240" y2="47" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <rect x="60" y="80" width="100" height="35" rx="5" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="110" y="102" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">AR</text>
+          <line x1="160" y1="97" x2="240" y2="97" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <rect x="60" y="130" width="100" height="35" rx="5" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="110" y="152" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">AC</text>
+          <line x1="160" y1="147" x2="240" y2="147" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <rect x="60" y="180" width="100" height="35" rx="5" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="110" y="202" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">IR</text>
+          <line x1="160" y1="197" x2="240" y2="197" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <rect x="60" y="230" width="100" height="35" rx="5" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="110" y="252" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">PC</text>
+          <line x1="160" y1="247" x2="240" y2="247" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <!-- Registers right -->
+          <rect x="380" y="80" width="100" height="35" rx="5" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="430" y="102" text-anchor="middle" fill="#f59e0b" font-size="12" font-family="monospace">TR</text>
+          <line x1="270" y1="97" x2="380" y2="97" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <rect x="380" y="130" width="100" height="35" rx="5" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="430" y="152" text-anchor="middle" fill="#f59e0b" font-size="12" font-family="monospace">ALU</text>
+          <line x1="270" y1="147" x2="380" y2="147" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <rect x="380" y="180" width="100" height="35" rx="5" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="430" y="202" text-anchor="middle" fill="#f59e0b" font-size="12" font-family="monospace">Memory</text>
+          <line x1="270" y1="197" x2="380" y2="197" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <!-- Select lines -->
+          <text x="255" y="310" text-anchor="middle" fill="#f59e0b" font-size="11" font-family="monospace">S₂S₁S₀ (MUX select)</text>
+        </svg>
+      </div>
+    </article>
+
+    <!-- Instruction Cycle -->
+    <article class="topic-card" id="instr-cycle">
+      <h2 class="topic-title">Instruction Cycle &amp; Fetch-Decode</h2>
+
+      <div class="theory-block">
+        <p>The <span class="def">Instruction Cycle</span> is the complete sequence of steps the CPU follows to fetch, decode, and execute one instruction. It repeats continuously while the computer is running.</p>
+      </div>
+
+      <h3 class="subsection-title">Fetch-Decode-Execute Flowchart</h3>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 400 520" width="100%" style="max-width:400px;">
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#6366f1" stroke-width="1.5"/></marker></defs>
+
+          <!-- Fetch -->
+          <rect x="110" y="20" width="180" height="50" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+          <text x="200" y="42" text-anchor="middle" fill="#6366f1" font-size="13" font-weight="bold" font-family="monospace">FETCH</text>
+          <text x="200" y="59" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">AR←PC; PC←PC+1</text>
+          <line x1="200" y1="70" x2="200" y2="110" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Decode -->
+          <rect x="110" y="110" width="180" height="50" rx="8" fill="none" stroke="#10b981" stroke-width="2"/>
+          <text x="200" y="132" text-anchor="middle" fill="#10b981" font-size="13" font-weight="bold" font-family="monospace">DECODE</text>
+          <text x="200" y="149" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">IR←M[AR]; decode IR</text>
+          <line x1="200" y1="160" x2="200" y2="200" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Decode instruction type -->
+          <polygon points="200,200 330,240 200,280 70,240" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="200" y="237" text-anchor="middle" fill="#f59e0b" font-size="11" font-family="monospace">Instr Type?</text>
+          <text x="200" y="252" text-anchor="middle" fill="#f59e0b" font-size="10" font-family="monospace">(I-bit, opcode)</text>
+
+          <!-- Memory Ref -->
+          <line x1="70" y1="240" x2="40" y2="240" stroke="#6366f1" stroke-width="1.5"/>
+          <line x1="40" y1="240" x2="40" y2="330" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="0" y="330" width="100" height="45" rx="6" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="50" y="350" text-anchor="middle" fill="#6366f1" font-size="10" font-family="monospace">Memory Ref.</text>
+          <text x="50" y="365" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">AND, ADD, LDA...</text>
+
+          <!-- Register Ref -->
+          <line x1="200" y1="280" x2="200" y2="330" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="140" y="330" width="120" height="45" rx="6" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="200" y="350" text-anchor="middle" fill="#10b981" font-size="10" font-family="monospace">Register Ref.</text>
+          <text x="200" y="365" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">CLA, CMA, INC...</text>
+
+          <!-- I/O -->
+          <line x1="330" y1="240" x2="360" y2="240" stroke="#6366f1" stroke-width="1.5"/>
+          <line x1="360" y1="240" x2="360" y2="330" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="300" y="330" width="100" height="45" rx="6" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="350" y="350" text-anchor="middle" fill="#ef4444" font-size="10" font-family="monospace">I/O Ref.</text>
+          <text x="350" y="365" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">INP, OUT, ION...</text>
+
+          <!-- Execute -->
+          <line x1="200" y1="375" x2="200" y2="420" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="110" y="420" width="180" height="50" rx="8" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <text x="200" y="442" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="bold" font-family="monospace">EXECUTE</text>
+          <text x="200" y="459" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Perform operation</text>
+
+          <!-- Loop back -->
+          <line x1="110" y1="445" x2="30" y2="445" stroke="#6366f1" stroke-width="1.5"/>
+          <line x1="30" y1="445" x2="30" y2="45" stroke="#6366f1" stroke-width="1.5"/>
+          <line x1="30" y1="45" x2="110" y2="45" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+        </svg>
+      </div>
+
+      <h3 class="subsection-title">Fetch Cycle RTL</h3>
+      <div class="code-block">
+        <pre><code>T0: AR ← PC                    (Load PC into Address Register)
+T1: IR ← M[AR], PC ← PC + 1   (Read instruction, increment PC)
+T2: Decode IR, AR ← IR(0-11)  (Decode, load address part)</code></pre>
+      </div>
+    </article>
+
+    <!-- Addressing Modes -->
+    <article class="topic-card" id="addressing">
+      <h2 class="topic-title">Addressing Modes</h2>
+
+      <div class="theory-block">
+        <p><span class="def">Addressing Modes</span> define how the operand (or its address) is specified in an instruction. Different addressing modes provide flexibility in programming.</p>
+      </div>
+
+      <table class="truth-table" style="max-width:100%;">
+        <thead><tr><th>Mode</th><th>How Operand is Obtained</th><th>Example</th><th>Speed</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Immediate</strong></td>
+            <td>Operand is the constant in the instruction itself</td>
+            <td><code>MOV R1, #5</code> (R1 = 5)</td>
+            <td>Fastest (no memory access)</td>
+          </tr>
+          <tr>
+            <td><strong>Direct</strong></td>
+            <td>Address field contains effective address of operand</td>
+            <td><code>MOV R1, 200</code> (R1 = M[200])</td>
+            <td>One memory access</td>
+          </tr>
+          <tr>
+            <td><strong>Indirect</strong></td>
+            <td>Address field contains address of a pointer to operand</td>
+            <td><code>MOV R1, @200</code> (R1 = M[M[200]])</td>
+            <td>Two memory accesses</td>
+          </tr>
+          <tr>
+            <td><strong>Register</strong></td>
+            <td>Operand is in a register; address field has register number</td>
+            <td><code>MOV R1, R2</code></td>
+            <td>Very fast (no memory)</td>
+          </tr>
+          <tr>
+            <td><strong>Register Indirect</strong></td>
+            <td>Register contains the effective address of operand</td>
+            <td><code>MOV R1, (R2)</code></td>
+            <td>One memory access</td>
+          </tr>
+          <tr>
+            <td><strong>Displacement (Based)</strong></td>
+            <td>EA = Base Register + Offset in instruction</td>
+            <td><code>MOV R1, 4(R2)</code></td>
+            <td>One memory access</td>
+          </tr>
+          <tr>
+            <td><strong>Indexed</strong></td>
+            <td>EA = Address in instruction + Index Register</td>
+            <td><code>MOV R1, X[R2]</code></td>
+            <td>One memory access</td>
+          </tr>
+          <tr>
+            <td><strong>PC-Relative</strong></td>
+            <td>EA = PC + Offset (for branch instructions)</td>
+            <td><code>BRA offset</code></td>
+            <td>One memory access</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>Immediate mode: fastest, but operand is fixed (no flexibility).</li>
+          <li>Indirect mode: most flexible (pointer), but slowest (2 memory accesses).</li>
+          <li>Indexed addressing: ideal for array processing.</li>
+          <li>PC-relative: used in position-independent code and branch instructions.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- CPU Design -->
+    <article class="topic-card" id="cpu-design">
+      <h2 class="topic-title">CPU Design</h2>
+
+      <div class="theory-block">
+        <p>A <span class="def">CPU (Central Processing Unit)</span> is the "brain" of the computer that executes instructions. Designing a CPU involves specifying data paths, control signals, and the sequence of operations.</p>
+      </div>
+
+      <h3 class="subsection-title">Basic CPU Components</h3>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 560 360" width="100%" style="max-width:560px;">
+          <!-- CPU boundary -->
+          <rect x="10" y="10" width="540" height="340" rx="12" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="8"/>
+          <text x="280" y="32" text-anchor="middle" fill="#6366f1" font-size="14" font-weight="bold" font-family="monospace">CPU</text>
+
+          <!-- PC -->
+          <rect x="30" y="50" width="100" height="40" rx="6" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="80" y="75" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">PC</text>
+
+          <!-- IR -->
+          <rect x="30" y="120" width="100" height="40" rx="6" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="80" y="145" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">IR</text>
+
+          <!-- MAR -->
+          <rect x="30" y="190" width="100" height="40" rx="6" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="80" y="215" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">MAR</text>
+
+          <!-- MBR -->
+          <rect x="30" y="260" width="100" height="40" rx="6" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="80" y="285" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">MBR</text>
+
+          <!-- ALU -->
+          <polygon points="280,100 420,140 420,260 280,300" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <text x="350" y="200" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="bold" font-family="monospace">ALU</text>
+
+          <!-- Accumulator -->
+          <rect x="430" y="50" width="100" height="40" rx="6" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="480" y="68" text-anchor="middle" fill="#ef4444" font-size="11" font-family="monospace">ACC</text>
+          <text x="480" y="82" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">Accumulator</text>
+
+          <!-- Control Unit -->
+          <rect x="430" y="260" width="100" height="80" rx="6" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="480" y="297" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="bold" font-family="monospace">Control</text>
+          <text x="480" y="313" text-anchor="middle" fill="#8b5cf6" font-size="11" font-family="monospace">Unit</text>
+
+          <!-- Data Bus -->
+          <line x1="130" y1="200" x2="280" y2="200" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4"/>
+          <text x="205" y="195" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Data Path</text>
+
+          <!-- Control signals -->
+          <line x1="430" y1="300" x2="350" y2="300" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="390" y="318" text-anchor="middle" fill="#8b5cf6" font-size="10" font-family="monospace">Control Signals</text>
+        </svg>
+      </div>
+
+      <h3 class="subsection-title">Design Process</h3>
+      <ol class="step-list">
+        <li><strong>Specify the CPU:</strong> Define instruction set, register set, memory size, and I/O requirements.</li>
+        <li><strong>Establish Data Paths:</strong> Design connections between registers, ALU, and memory using buses.</li>
+        <li><strong>Design the Control Unit:</strong> Generates timing signals and control signals for each micro-operation. Two approaches: Hardwired (fast, fixed) or Microprogrammed (flexible, slower).</li>
+        <li><strong>Fetch Instructions:</strong> PC → MAR → Memory → MBR → IR. PC is incremented.</li>
+        <li><strong>Decode Instructions:</strong> IR bits are decoded to identify the operation and operand address.</li>
+        <li><strong>Execute Instructions:</strong> The appropriate data path is activated; micro-operations are performed.</li>
+      </ol>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>Hardwired control: implemented with logic gates, faster, difficult to modify.</li>
+          <li>Microprogrammed control: uses a control memory with micro-instructions, flexible, slower.</li>
+          <li>Three-bus architecture: faster than single-bus (allows simultaneous source + destination transfers).</li>
+          <li>Pipelining: overlaps fetch, decode, execute stages for performance improvement.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══════════════════════════════════════ UNIT IV ═════════════════════ -->
+  <section class="unit-section" id="unit4">
+    <div class="unit-label"><span class="unit-num">Unit IV</span> I/O Organization &amp; Memory</div>
+
+    <article class="topic-card" id="io-interface">
+      <h2 class="topic-title">Input-Output Organization</h2>
+
+      <div class="theory-block">
+        <p>The <span class="def">I/O Interface</span> manages data transfer between the CPU/memory and peripheral devices (keyboard, display, disk). Since I/O devices operate much slower than the CPU, special mechanisms are needed to synchronize them.</p>
+      </div>
+
+      <h3 class="subsection-title">I/O Interface Components</h3>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 560 220" width="100%" style="max-width:560px;">
+          <!-- CPU -->
+          <rect x="20" y="70" width="100" height="80" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+          <text x="70" y="115" text-anchor="middle" fill="#6366f1" font-size="14" font-weight="bold" font-family="monospace">CPU</text>
+
+          <!-- I/O Interface -->
+          <rect x="200" y="30" width="160" height="160" rx="8" fill="none" stroke="#10b981" stroke-width="2"/>
+          <text x="280" y="85" text-anchor="middle" fill="#10b981" font-size="13" font-weight="bold" font-family="monospace">I/O</text>
+          <text x="280" y="103" text-anchor="middle" fill="#10b981" font-size="13" font-family="monospace">Interface</text>
+          <rect x="215" y="115" width="130" height="30" rx="4" fill="none" stroke="#94a3b8" stroke-width="1"/>
+          <text x="280" y="134" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Data Buffer</text>
+          <rect x="215" y="152" width="130" height="25" rx="4" fill="none" stroke="#94a3b8" stroke-width="1"/>
+          <text x="280" y="169" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Status/Control Reg</text>
+
+          <!-- Peripheral Device -->
+          <rect x="440" y="70" width="100" height="80" rx="8" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <text x="490" y="108" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="bold" font-family="monospace">Peripheral</text>
+          <text x="490" y="124" text-anchor="middle" fill="#f59e0b" font-size="11" font-family="monospace">Device</text>
+
+          <!-- Connections -->
+          <line x1="120" y1="110" x2="200" y2="110" stroke="#94a3b8" stroke-width="2"/>
+          <text x="160" y="104" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">Data Bus</text>
+          <line x1="360" y1="110" x2="440" y2="110" stroke="#94a3b8" stroke-width="2"/>
+          <text x="400" y="104" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">I/O Data</text>
+        </svg>
+      </div>
+
+      <h3 class="subsection-title">Asynchronous Data Transfer</h3>
+      <div class="theory-block">
+        <p>In <span class="def">Asynchronous Data Transfer</span>, the sender and receiver do not share a common clock. Synchronization is achieved using handshaking signals: <strong>Strobe</strong> and <strong>Handshaking</strong>.</p>
+        <ul>
+          <li><strong>Strobe Method:</strong> One control line (strobe) initiates transfer; used when timing is known.</li>
+          <li><strong>Handshaking Method:</strong> Two control lines (Data Valid + Data Accepted); more reliable, used when timing is variable.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="topic-card" id="transfer-modes">
+      <h2 class="topic-title">Modes of I/O Transfer</h2>
+
+      <h3 class="subsection-title">1. Programmed I/O (Polling)</h3>
+      <div class="theory-block">
+        <p>In <span class="def">Programmed I/O</span>, the CPU continuously polls (checks) the status register of the I/O device to see if it is ready for data transfer. The CPU is fully in control of I/O operations.</p>
+        <p><strong>Disadvantage:</strong> CPU is busy-waiting (wasted cycles). Very inefficient for slow devices.</p>
+      </div>
+      <div class="code-block">
+        <pre><code>Polling Loop:
+  1. CPU initiates I/O operation
+  2. CPU checks status flag in a loop:
+     WHILE (status ≠ READY) → keep checking
+  3. When READY: transfer data
+  4. Continue CPU tasks</code></pre>
+      </div>
+
+      <h3 class="subsection-title">2. Interrupt-Driven I/O</h3>
+      <div class="theory-block">
+        <p>In <span class="def">Interrupt-Driven I/O</span>, the I/O device sends an interrupt signal to the CPU when it is ready. The CPU can execute other tasks and respond only when interrupted — much more efficient than polling.</p>
+        <p><strong>Interrupt Handling Steps:</strong></p>
+        <ol>
+          <li>CPU issues I/O command and continues executing current program</li>
+          <li>I/O device completes operation and sends Interrupt Request (IRQ) signal</li>
+          <li>CPU completes current instruction, saves its state (PC, registers → stack)</li>
+          <li>CPU jumps to Interrupt Service Routine (ISR) / Interrupt Handler</li>
+          <li>ISR services the device</li>
+          <li>CPU restores state (RTI — Return from Interrupt) and resumes original program</li>
+        </ol>
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 540 300" width="100%" style="max-width:540px;">
+          <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#6366f1" stroke-width="1.5"/></marker></defs>
+
+          <!-- Main Program -->
+          <rect x="30" y="30" width="140" height="240" rx="8" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="100" y="50" text-anchor="middle" fill="#6366f1" font-size="12" font-family="monospace">Main Program</text>
+          <line x1="100" y1="55" x2="100" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="50" y="70" width="100" height="30" rx="4" fill="none" stroke="#94a3b8" stroke-width="1"/>
+          <text x="100" y="89" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Instruction i</text>
+          <line x1="100" y1="100" x2="100" y2="115" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="50" y="115" width="100" height="30" rx="4" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="4"/>
+          <text x="100" y="134" text-anchor="middle" fill="#ef4444" font-size="10" font-family="monospace">Instr i+1 ← INTERRUPT</text>
+          <line x1="100" y1="145" x2="100" y2="175" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="100" y="192" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">(Suspended)</text>
+          <line x1="100" y1="200" x2="100" y2="220" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4"/>
+          <rect x="50" y="220" width="100" height="30" rx="4" fill="none" stroke="#10b981" stroke-width="1"/>
+          <text x="100" y="239" text-anchor="middle" fill="#10b981" font-size="10" font-family="monospace">Instr i+1 ← RESUME</text>
+
+          <!-- ISR -->
+          <rect x="360" y="80" width="150" height="140" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="435" y="100" text-anchor="middle" fill="#f59e0b" font-size="12" font-family="monospace">ISR</text>
+          <text x="435" y="115" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Save context</text>
+          <text x="435" y="133" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Service device</text>
+          <text x="435" y="151" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Transfer data</text>
+          <text x="435" y="169" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">Restore context</text>
+          <text x="435" y="187" text-anchor="middle" fill="#10b981" font-size="10" font-family="monospace">RTI (Return)</text>
+          <text x="435" y="205" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">[pop stack]</text>
+
+          <!-- Arrows -->
+          <path d="M150 128 L360 128" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5" fill="none" marker-end="url(#arr2)"/>
+          <text x="255" y="120" text-anchor="middle" fill="#ef4444" font-size="9" font-family="monospace">IRQ → jump to ISR</text>
+          <path d="M360 210 L150 235" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5" fill="none" marker-end="url(#arr2)"/>
+          <text x="255" y="230" text-anchor="middle" fill="#10b981" font-size="9" font-family="monospace">RTI → resume</text>
+        </svg>
+      </div>
+    </article>
+
+    <!-- Interrupts -->
+    <article class="topic-card" id="interrupts">
+      <h2 class="topic-title">Types of Interrupts &amp; Priority Interrupts</h2>
+
+      <h3 class="subsection-title">Types of Interrupts</h3>
+      <div class="laws-grid">
+        <div class="law-card">
+          <div class="law-title">Hardware Interrupts</div>
+          <p style="font-size:0.85rem;">Generated by external hardware devices (keyboard, disk, timer). Can be maskable (can be disabled) or non-maskable (NMI, cannot be disabled).</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Software Interrupts</div>
+          <p style="font-size:0.85rem;">Generated by executing a special instruction (INT n, TRAP, SWI). Used for system calls to the OS. Example: INT 21h in x86.</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Internal (Exception)</div>
+          <p style="font-size:0.85rem;">Triggered by abnormal conditions: divide by zero, illegal instruction, page fault, stack overflow, overflow/underflow.</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">External Interrupts</div>
+          <p style="font-size:0.85rem;">Come from outside the CPU (I/O devices, timer chips). These are the most common type of interrupts.</p>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Priority Interrupts</h3>
+      <div class="theory-block">
+        <p>When multiple devices request interrupts simultaneously, the CPU must decide which to service first using a <span class="def">Priority Interrupt System</span>.</p>
+        <p><strong>Methods:</strong></p>
+        <ul>
+          <li><strong>Polling:</strong> CPU checks each device in order after interrupt. Simplest but slowest. Priority determined by order of checking.</li>
+          <li><strong>Daisy Chaining:</strong> Devices connected in series; highest-priority device closest to CPU. Device with interrupt blocks grant signal to lower-priority devices.</li>
+          <li><strong>Interrupt Vector Table (IVT):</strong> Each device has a unique interrupt vector (address of its ISR) stored in a table. Fast, O(1) lookup. Used in x86 CPUs.</li>
+          <li><strong>Priority Interrupt Controller (PIC):</strong> Dedicated hardware chip (e.g., Intel 8259A) that manages multiple interrupt lines and presents them to the CPU in priority order.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- DMA -->
+    <article class="topic-card" id="dma">
+      <h2 class="topic-title">Direct Memory Access (DMA)</h2>
+
+      <div class="theory-block">
+        <p><span class="def">Direct Memory Access (DMA)</span> is a method that allows I/O devices to transfer data directly to/from main memory without CPU intervention for each byte. The CPU is only involved at the start and end of the transfer — freeing it for other tasks during the bulk data transfer.</p>
+        <p>A <strong>DMA Controller (DMAC)</strong> chip manages the transfer. Examples: disk read/write, network packet reception.</p>
+      </div>
+
+      <h3 class="subsection-title">DMA Transfer Steps</h3>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 560 280" width="100%" style="max-width:560px;">
+          <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#6366f1" stroke-width="1.5"/></marker></defs>
+
+          <!-- CPU -->
+          <rect x="20" y="100" width="100" height="80" rx="8" fill="none" stroke="#6366f1" stroke-width="2"/>
+          <text x="70" y="145" text-anchor="middle" fill="#6366f1" font-size="14" font-weight="bold" font-family="monospace">CPU</text>
+
+          <!-- DMA Controller -->
+          <rect x="210" y="80" width="140" height="120" rx="8" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <text x="280" y="120" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="bold" font-family="monospace">DMA</text>
+          <text x="280" y="137" text-anchor="middle" fill="#f59e0b" font-size="12" font-family="monospace">Controller</text>
+          <text x="280" y="157" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">Addr Reg, Count Reg</text>
+          <text x="280" y="173" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">Control Reg</text>
+
+          <!-- Memory -->
+          <rect x="440" y="30" width="100" height="80" rx="8" fill="none" stroke="#10b981" stroke-width="2"/>
+          <text x="490" y="75" text-anchor="middle" fill="#10b981" font-size="13" font-weight="bold" font-family="monospace">Memory</text>
+
+          <!-- I/O Device -->
+          <rect x="440" y="170" width="100" height="80" rx="8" fill="none" stroke="#ef4444" stroke-width="2"/>
+          <text x="490" y="215" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="bold" font-family="monospace">I/O Device</text>
+
+          <!-- Connections -->
+          <!-- CPU → DMA (setup) -->
+          <line x1="120" y1="130" x2="210" y2="130" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <text x="165" y="120" text-anchor="middle" fill="#6366f1" font-size="9" font-family="monospace">①Setup</text>
+
+          <!-- DMA → Bus request -->
+          <line x1="120" y1="150" x2="210" y2="150" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="165" y="165" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="monospace">⑤Interrupt done</text>
+
+          <!-- DMA ↔ Memory -->
+          <line x1="350" y1="110" x2="440" y2="70" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <text x="415" y="90" text-anchor="middle" fill="#10b981" font-size="9" font-family="monospace">③Direct</text>
+          <text x="415" y="102" text-anchor="middle" fill="#10b981" font-size="9" font-family="monospace">transfer</text>
+
+          <!-- DMA ↔ I/O -->
+          <line x1="350" y1="170" x2="440" y2="210" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <text x="415" y="200" text-anchor="middle" fill="#ef4444" font-size="9" font-family="monospace">②Read data</text>
+
+          <!-- Bus arbitration note -->
+          <rect x="170" y="220" width="220" height="40" rx="6" fill="none" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="4"/>
+          <text x="280" y="238" text-anchor="middle" fill="#8b5cf6" font-size="10" font-family="monospace">④ DMA uses Bus (CPU suspended)</text>
+          <text x="280" y="253" text-anchor="middle" fill="#8b5cf6" font-size="9" font-family="monospace">Cycle Stealing or Burst mode</text>
+        </svg>
+      </div>
+
+      <div class="theory-block">
+        <p><strong>DMA Transfer Modes:</strong></p>
+        <ul>
+          <li><strong>Burst Mode:</strong> DMA takes full control of bus, transfers entire block at once. CPU is suspended. Fast but CPU cannot access memory during transfer.</li>
+          <li><strong>Cycle Stealing:</strong> DMA steals one bus cycle at a time from CPU. CPU slows down but isn't completely suspended. Better for time-critical CPU tasks.</li>
+          <li><strong>Transparent Mode:</strong> DMA transfers data only when CPU is not using the bus (not in a memory cycle). Slowest but no CPU disruption.</li>
+        </ul>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>DMA: fastest I/O method; CPU is only involved at start (setup) and end (interrupt).</li>
+          <li>DMA controller has: Address register (memory start), Count register (bytes to transfer), Control register (R/W, start/stop).</li>
+          <li>Programmed I/O → Interrupt I/O → DMA (increasing efficiency, decreasing CPU involvement).</li>
+          <li>DMA uses Bus Request (BR) and Bus Grant (BG) signals for bus arbitration.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Memory Hierarchy -->
+    <article class="topic-card" id="memory-hierarchy">
+      <h2 class="topic-title">Memory Hierarchy</h2>
+
+      <div class="theory-block">
+        <p>The <span class="def">Memory Hierarchy</span> is a multi-level organization of memory systems, arranged from fastest and most expensive (small capacity) to slowest and cheapest (large capacity). The goal is to provide the CPU with fast access while maintaining large storage at low cost.</p>
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 380" width="100%" style="max-width:500px;">
+          <!-- Triangle levels -->
+          <!-- Level 1: Registers -->
+          <polygon points="250,20 190,70 310,70" fill="#4f46e5" fill-opacity="0.7" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="250" y="50" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="monospace">Registers</text>
+
+          <!-- Level 2: Cache -->
+          <polygon points="250,70 160,130 340,130" fill="#7c3aed" fill-opacity="0.6" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="250" y="95" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">L1 Cache</text>
+          <text x="250" y="112" text-anchor="middle" fill="#e0e0e0" font-size="10" font-family="monospace">~32 KB, ns</text>
+          <polygon points="250,130 130,200 370,200" fill="#5b21b6" fill-opacity="0.5" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="250" y="162" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">L2/L3 Cache</text>
+          <text x="250" y="179" text-anchor="middle" fill="#e0e0e0" font-size="10" font-family="monospace">1–16 MB, µs</text>
+
+          <!-- Level 3: RAM -->
+          <polygon points="250,200 90,275 410,275" fill="#1d4ed8" fill-opacity="0.5" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="250" y="235" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="monospace">Main Memory (RAM)</text>
+          <text x="250" y="254" text-anchor="middle" fill="#e0e0e0" font-size="10" font-family="monospace">GBs, 50–100 ns</text>
+
+          <!-- Level 4: Secondary -->
+          <polygon points="250,275 50,360 450,360" fill="#065f46" fill-opacity="0.5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="250" y="312" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold" font-family="monospace">Secondary Storage (SSD/HDD)</text>
+          <text x="250" y="332" text-anchor="middle" fill="#e0e0e0" font-size="10" font-family="monospace">TBs, ms (HDD) / µs (SSD)</text>
+
+          <!-- Labels right -->
+          <text x="462" y="50" fill="#10b981" font-size="9" font-family="monospace">Fastest</text>
+          <text x="462" y="65" fill="#10b981" font-size="9" font-family="monospace">Smallest</text>
+          <text x="462" y="355" fill="#ef4444" font-size="9" font-family="monospace">Slowest</text>
+          <text x="462" y="370" fill="#ef4444" font-size="9" font-family="monospace">Largest</text>
+          <line x1="458" y1="20" x2="458" y2="370" stroke="#94a3b8" stroke-width="0.5" stroke-dasharray="3"/>
+        </svg>
+      </div>
+    </article>
+
+    <!-- Cache Memory -->
+    <article class="topic-card" id="cache">
+      <h2 class="topic-title">Cache Memory</h2>
+
+      <div class="theory-block">
+        <p><span class="def">Cache Memory</span> is a small, fast SRAM memory between the CPU and main memory. It stores frequently used data/instructions to reduce average memory access time. Based on the <strong>principle of locality</strong>:</p>
+        <ul>
+          <li><strong>Temporal Locality:</strong> Recently accessed data is likely to be accessed again soon.</li>
+          <li><strong>Spatial Locality:</strong> Data near recently accessed data is likely to be accessed soon.</li>
+        </ul>
+      </div>
+
+      <h3 class="subsection-title">Cache Mapping Techniques</h3>
+      <div class="laws-grid">
+        <div class="law-card">
+          <div class="law-title">Direct Mapping</div>
+          <p style="font-size:0.85rem;">Each main memory block maps to exactly one cache line. Simple hardware, low cost. Problem: conflict misses — two frequently used blocks map to same cache line.</p>
+          <code style="font-size:0.8rem;color:#10b981;">Cache line = Block address mod (Number of cache lines)</code>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Fully Associative</div>
+          <p style="font-size:0.85rem;">A block can be placed anywhere in cache. Most flexible, fewest conflicts. Requires searching all cache lines (expensive, slow). Best hit ratio.</p>
+        </div>
+        <div class="law-card">
+          <div class="law-title">Set Associative</div>
+          <p style="font-size:0.85rem;">Compromise: cache divided into sets; a block maps to one set but can go in any line within that set. n-way set associative = n lines per set. Most practical approach (L1, L2 use 4-way or 8-way).</p>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Cache Performance</h3>
+      <div class="theory-block">
+        <p><strong>Hit:</strong> Required data is found in cache. <strong>Miss:</strong> Data not in cache → fetch from main memory.</p>
+        <p><code>Hit Ratio (h) = Number of hits / Total accesses</code></p>
+        <p><code>Average Access Time = h × Tc + (1-h) × Tm</code></p>
+        <p>Where Tc = cache access time, Tm = main memory access time.</p>
+        <p><strong>Replacement Policies (on miss):</strong> LRU (Least Recently Used), FIFO (First In First Out), Random, LFU (Least Frequently Used).</p>
+        <p><strong>Write Policies:</strong> Write-through (write to cache AND memory simultaneously — always consistent), Write-back (write to cache only; write to memory on replacement — faster, inconsistency risk).</p>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Points</div>
+        <ul>
+          <li>Cache is SRAM; main memory is DRAM.</li>
+          <li>L1 (on-chip, ~1 ns), L2 (~5 ns), L3 (~20 ns).</li>
+          <li>LRU replacement: replace line that was used least recently. Best policy in practice.</li>
+          <li>Write-through: simpler, consistent; Write-back: faster, complex.</li>
+          <li>Cold/compulsory miss (first access), Capacity miss (cache too small), Conflict miss (mapping conflict).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Virtual Memory -->
+    <article class="topic-card" id="virtual-mem">
+      <h2 class="topic-title">Virtual Memory &amp; Associative Memory</h2>
+
+      <h3 class="subsection-title">Associative Memory (Content-Addressable Memory)</h3>
+      <div class="theory-block">
+        <p><span class="def">Associative Memory (CAM)</span> is searched by content rather than address. You provide the data (or part of it) and the memory returns the address/data that matches. Used in TLBs (Translation Lookaside Buffers) and cache tag lookup. Very fast but expensive.</p>
+      </div>
+
+      <h3 class="subsection-title">Virtual Memory</h3>
+      <div class="theory-block">
+        <p><span class="def">Virtual Memory</span> is a memory management technique that gives processes the illusion of a large, contiguous address space, even when physical memory is limited. Parts of a program are kept on disk (in a <strong>swap space/page file</strong>) and loaded into physical RAM on demand.</p>
+        <p><strong>Key Concepts:</strong></p>
+        <ul>
+          <li><strong>Page:</strong> Fixed-size block of virtual memory (typically 4 KB).</li>
+          <li><strong>Frame:</strong> Fixed-size block of physical memory (same size as page).</li>
+          <li><strong>Page Table:</strong> Data structure mapping virtual page numbers to physical frame numbers.</li>
+          <li><strong>Page Fault:</strong> When a referenced page is not in physical memory → OS loads it from disk.</li>
+          <li><strong>TLB (Translation Lookaside Buffer):</strong> Small associative cache for page table entries — speeds up address translation.</li>
+        </ul>
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 540 260" width="100%" style="max-width:540px;">
+          <!-- Virtual Address -->
+          <rect x="20" y="20" width="200" height="40" rx="6" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="120" y="45" text-anchor="middle" fill="#6366f1" font-size="12" font-family="monospace">Virtual Address (VA)</text>
+
+          <!-- Split VA -->
+          <rect x="20" y="90" width="110" height="35" rx="4" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="75" y="112" text-anchor="middle" fill="#f59e0b" font-size="11" font-family="monospace">Page Number</text>
+          <rect x="135" y="90" width="85" height="35" rx="4" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="177" y="112" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">Offset</text>
+
+          <!-- Page Table -->
+          <rect x="270" y="70" width="120" height="80" rx="6" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="330" y="100" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">Page Table</text>
+          <text x="330" y="117" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">(in memory)</text>
+          <text x="330" y="135" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">VPN → Frame #</text>
+
+          <!-- Physical Address -->
+          <rect x="270" y="190" width="200" height="40" rx="6" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="370" y="215" text-anchor="middle" fill="#ef4444" font-size="12" font-family="monospace">Physical Address (PA)</text>
+
+          <!-- Arrows -->
+          <line x1="75" y1="125" x2="270" y2="108" stroke="#f59e0b" stroke-width="1.5"/>
+          <line x1="390" y1="150" x2="370" y2="190" stroke="#10b981" stroke-width="1.5"/>
+          <line x1="177" y1="125" x2="400" y2="210" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="310" y="175" fill="#94a3b8" font-size="9" font-family="monospace">+ Offset</text>
+          <line x1="120" y1="60" x2="120" y2="90" stroke="#6366f1" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <h3 class="subsection-title">Page Replacement Algorithms</h3>
+      <table class="truth-table" style="max-width:100%;">
+        <thead><tr><th>Algorithm</th><th>How it Works</th><th>Performance</th></tr></thead>
+        <tbody>
+          <tr><td><strong>OPT (Optimal)</strong></td><td>Replace page that won't be used for longest time in future</td><td>Best possible (theoretical)</td></tr>
+          <tr><td><strong>FIFO</strong></td><td>Replace the page that has been in memory the longest</td><td>Simple, may cause Belady's anomaly</td></tr>
+          <tr><td><strong>LRU</strong></td><td>Replace the page that was least recently used</td><td>Good, commonly used</td></tr>
+          <tr><td><strong>LFU</strong></td><td>Replace the page used least frequently</td><td>Complex, handles frequency-heavy workloads</td></tr>
+          <tr><td><strong>Clock (Second Chance)</strong></td><td>FIFO with reference bit; give page a "second chance" if recently used</td><td>Good approximation of LRU</td></tr>
+        </tbody>
+      </table>
+
+      <div class="exam-box">
+        <div class="exam-label">⭐ Exam Questions</div>
+        <ul>
+          <li>Explain the difference between direct, fully associative, and set-associative cache mapping.</li>
+          <li>What is virtual memory? Explain demand paging.</li>
+          <li>Explain DMA. What are its advantages over programmed I/O and interrupt I/O?</li>
+          <li>What is Belady's anomaly? With which replacement algorithm does it occur?</li>
+          <li>Differentiate between write-through and write-back cache write policies.</li>
+          <li>Explain the memory hierarchy. Why is cache needed?</li>
+          <li>What is a TLB? How does it speed up address translation?</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- Quick Reference -->
+  <section class="unit-section" id="quick-ref" style="border-color:var(--accent);">
+    <div class="unit-label" style="background:var(--accent);"><span class="unit-num" style="color:#fff;">★</span> Quick Revision Summary</div>
+
+    <div class="laws-grid">
+      <div class="law-card" style="border-color:#6366f1;">
+        <div class="law-title" style="color:#6366f1;">Unit I — Key Points</div>
+        <ul style="font-size:0.83rem;margin-top:0.5rem;padding-left:1rem;">
+          <li>NAND &amp; NOR = Universal Gates</li>
+          <li>XOR output = 1 when inputs differ</li>
+          <li>De Morgan: (A+B)' = A'B'; (AB)' = A'+B'</li>
+          <li>K-map groups must be power of 2</li>
+          <li>MUX = data selector; DEMUX = data distributor</li>
+          <li>Full Adder: S=A⊕B⊕Cin; Cout=AB+Cin(A⊕B)</li>
+        </ul>
+      </div>
+      <div class="law-card" style="border-color:#10b981;">
+        <div class="law-title" style="color:#10b981;">Unit II — Key Points</div>
+        <ul style="font-size:0.83rem;margin-top:0.5rem;padding-left:1rem;">
+          <li>SR FF: forbidden state S=R=1</li>
+          <li>JK FF: J=K=1 → toggle (most versatile)</li>
+          <li>D FF: Q⁺=D (no forbidden state)</li>
+          <li>T FF: Q⁺=T⊕Q (used in counters)</li>
+          <li>Race condition: JK FF with level-triggered CLK</li>
+          <li>Master-slave FF solves race condition</li>
+          <li>RTL: register transfer language for hardware behavior</li>
+        </ul>
+      </div>
+      <div class="law-card" style="border-color:#f59e0b;">
+        <div class="law-title" style="color:#f59e0b;">Unit III — Key Points</div>
+        <ul style="font-size:0.83rem;margin-top:0.5rem;padding-left:1rem;">
+          <li>Instruction = Opcode + Operand address</li>
+          <li>PC: next instruction; IR: current instruction; MAR: memory address; AC: accumulator</li>
+          <li>Fetch: AR←PC; IR←M[AR]; PC←PC+1</li>
+          <li>Immediate: fastest; Indirect: slowest (2 mem accesses)</li>
+          <li>Indexed: for arrays; PC-relative: for branches</li>
+          <li>Hardwired control: fast, fixed; Microprogrammed: slow, flexible</li>
+        </ul>
+      </div>
+      <div class="law-card" style="border-color:#ef4444;">
+        <div class="law-title" style="color:#ef4444;">Unit IV — Key Points</div>
+        <ul style="font-size:0.83rem;margin-top:0.5rem;padding-left:1rem;">
+          <li>Programmed I/O → CPU polls (busy-wait)</li>
+          <li>Interrupt I/O → CPU runs until IRQ (efficient)</li>
+          <li>DMA → fastest, CPU only at start/end</li>
+          <li>Cache: SRAM, L1&lt;L2&lt;L3; uses locality principle</li>
+          <li>LRU replacement: best practical policy</li>
+          <li>Virtual memory: page table, TLB, page fault</li>
+          <li>Hit time formula: h·Tc + (1-h)·Tm</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

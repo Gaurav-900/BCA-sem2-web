@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Operating Systems — BCA Study Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <span class="logo-icon">⚙</span>
+      <div>
+        <div class="logo-title">OS Notes</div>
+        <div class="logo-sub">BCA · Rajasthan University</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">UNITS</div>
+
+    <div class="nav-group">
+      <button class="nav-unit" onclick="toggleUnit('u1')">
+        <span class="unit-badge">I</span> OS Concepts & Structures
+        <span class="chevron" id="chev-u1">▾</span>
+      </button>
+      <div class="nav-sub" id="u1">
+        <a href="#u1-intro" class="nav-link">What is an OS?</a>
+        <a href="#u1-types" class="nav-link">Types of OS</a>
+        <a href="#u1-services" class="nav-link">OS Services & System Calls</a>
+        <a href="#u1-structure" class="nav-link">OS Structure</a>
+        <a href="#u1-vm" class="nav-link">Virtual Machines</a>
+        <a href="#u1-process" class="nav-link">Process Management</a>
+        <a href="#u1-exam" class="nav-link">📋 Exam Questions</a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-unit" onclick="toggleUnit('u2')">
+        <span class="unit-badge">II</span> Scheduling & Deadlocks
+        <span class="chevron" id="chev-u2">▾</span>
+      </button>
+      <div class="nav-sub" id="u2">
+        <a href="#u2-scheduling" class="nav-link">CPU Scheduling</a>
+        <a href="#u2-algos" class="nav-link">Scheduling Algorithms</a>
+        <a href="#u2-sync" class="nav-link">Process Synchronization</a>
+        <a href="#u2-deadlock" class="nav-link">Deadlocks</a>
+        <a href="#u2-exam" class="nav-link">📋 Exam Questions</a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-unit" onclick="toggleUnit('u3')">
+        <span class="unit-badge">III</span> Memory & File Management
+        <span class="chevron" id="chev-u3">▾</span>
+      </button>
+      <div class="nav-sub" id="u3">
+        <a href="#u3-memory" class="nav-link">Memory Management</a>
+        <a href="#u3-paging" class="nav-link">Paging & Segmentation</a>
+        <a href="#u3-virtual" class="nav-link">Virtual Memory</a>
+        <a href="#u3-files" class="nav-link">File Management</a>
+        <a href="#u3-device" class="nav-link">Device Management</a>
+        <a href="#u3-exam" class="nav-link">📋 Exam Questions</a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-unit" onclick="toggleUnit('u4')">
+        <span class="unit-badge">IV</span> Linux
+        <span class="chevron" id="chev-u4">▾</span>
+      </button>
+      <div class="nav-sub" id="u4">
+        <a href="#u4-intro" class="nav-link">Introduction & Evolution</a>
+        <a href="#u4-arch" class="nav-link">Linux Architecture</a>
+        <a href="#u4-fs" class="nav-link">Linux File System</a>
+        <a href="#u4-cmds" class="nav-link">Commands & Shell Scripts</a>
+        <a href="#u4-kernel" class="nav-link">Kernel & Process Mgmt</a>
+        <a href="#u4-exam" class="nav-link">📋 Exam Questions</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="progress-label">Study Progress</div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">0% read</div>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main" id="main">
+  <header class="topbar">
+    <button class="menu-btn" onclick="openSidebar()">☰</button>
+    <div class="topbar-title">Operating Systems — Complete Notes</div>
+    <div class="topbar-badge">Exam Ready</div>
+  </header>
+
+  <div class="content">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-label">BCA Semester III · BCA-63T-204</div>
+      <h1 class="hero-title">Operating <em>Systems</em></h1>
+      <p class="hero-desc">Complete theory-heavy exam notes covering all 4 units — OS concepts, CPU scheduling, memory management, and Linux — structured for Rajasthan University exams.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">4</span><span class="stat-l">Units</span></div>
+        <div class="stat"><span class="stat-n">20+</span><span class="stat-l">Topics</span></div>
+        <div class="stat"><span class="stat-n">60+</span><span class="stat-l">Exam Qs</span></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         UNIT I
+    ═══════════════════════════════════════════════ -->
+    <div class="unit-header" id="unit-1">
+      <div class="unit-number">Unit I</div>
+      <div class="unit-title-main">OS Concepts, Types & Structures</div>
+    </div>
+
+    <!-- 1.1 -->
+    <section class="topic-section" id="u1-intro">
+
+      <h2 class="topic-title">1.1 What is an Operating System?</h2>
+
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        An <strong>Operating System (OS)</strong> is a large and complex system software that acts as an intermediary between the computer user and the computer hardware. Its primary goal is to provide an environment in which a user can execute programs in a convenient and efficient manner.
+      </div>
+
+      <h3>Need for an Operating System</h3>
+      <p>In the absence of an operating system, every user application would require its own logic to manage hardware components such as the CPU, memory, and I/O devices. This would result in an unmanageable duplication of effort and significant complexity for software developers.</p>
+      <p>The OS solves this by providing a clean, abstract interface. It shields applications from the intricate details of hardware, handling low-level operations so that programs can focus solely on their intended functionality.</p>
+
+      <h3>Primary Goals of an OS</h3>
+      <ul>
+        <li><strong>Convenience:</strong> Makes the computer easier to use by providing a user-friendly interface.</li>
+        <li><strong>Efficiency:</strong> Allows computer system resources (CPU, memory, disks) to be used in an optimal manner.</li>
+        <li><strong>Ability to Evolve:</strong> Permits effective development, testing, and introduction of new system functions without interfering with service.</li>
+      </ul>
+
+      <h3>Functions of an Operating System</h3>
+      <div class="card-grid">
+        <div class="func-card">
+          <div class="func-icon">🖥</div>
+          <div class="func-name">Process Management</div>
+          <div class="func-desc">Handles process creation, execution, scheduling, suspension, and termination. It ensures fair allocation of the CPU among competing processes and handles synchronization and deadlocks.</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">💾</div>
+          <div class="func-name">Memory Management</div>
+          <div class="func-desc">Keeps track of memory usage (which parts are in use and by whom). Allocates and deallocates memory space as needed, maintaining memory maps and protection boundaries.</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">📁</div>
+          <div class="func-name">File System Management</div>
+          <div class="func-desc">Manages files and directories on storage devices. It provides operations to create, delete, read, write, and organize files, ensuring data persistence and integrity.</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">🔌</div>
+          <div class="func-name">I/O Device Management</div>
+          <div class="func-desc">Hides the peculiarities of hardware devices from the user. It manages device controllers, drivers, and buffering/caching for efficient I/O operations.</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">🔒</div>
+          <div class="func-name">Security & Protection</div>
+          <div class="func-desc">Enforces access control policies and protects system resources and user data from unauthorized access, malicious software, and unintentional errors.</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">🌐</div>
+          <div class="func-name">Networking</div>
+          <div class="func-desc">Facilitates communication between processes running on the same computer or across different computers in a distributed system, implementing various networking protocols.</div>
+        </div>
+      </div>
+
+      <!-- Diagram: OS as Interface -->
+      <h3>OS as a Layered Interface</h3>
+      <p>The following diagram illustrates how the Operating System functions as an abstraction layer, separating user applications from the underlying physical hardware.</p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7c6bff"/>
+              <stop offset="100%" stop-color="#c26bff"/>
+            </linearGradient>
+          </defs>
+          <!-- Layers -->
+          <rect x="60" y="20" width="480" height="48" rx="10" fill="#7c6bff" opacity="0.15" stroke="#7c6bff" stroke-width="1.5"/>
+          <text x="300" y="50" text-anchor="middle" fill="#c5b9ff" font-family="Syne,sans-serif" font-size="15" font-weight="700">USER APPLICATIONS (Compilers, Web Browsers)</text>
+
+          <rect x="60" y="84" width="480" height="48" rx="10" fill="#3f8cff" opacity="0.15" stroke="#3f8cff" stroke-width="1.5"/>
+          <text x="300" y="114" text-anchor="middle" fill="#93c5fd" font-family="Syne,sans-serif" font-size="15" font-weight="700">OPERATING SYSTEM (Kernel Interface & Services)</text>
+
+          <rect x="60" y="148" width="480" height="48" rx="10" fill="#22d3a5" opacity="0.12" stroke="#22d3a5" stroke-width="1.5"/>
+          <text x="300" y="178" text-anchor="middle" fill="#6ee7d5" font-family="Syne,sans-serif" font-size="15" font-weight="700">DEVICE DRIVERS & FIRMWARE</text>
+
+          <rect x="60" y="212" width="480" height="48" rx="10" fill="#f97316" opacity="0.12" stroke="#f97316" stroke-width="1.5"/>
+          <text x="300" y="242" text-anchor="middle" fill="#fdba74" font-family="Syne,sans-serif" font-size="15" font-weight="700">HARDWARE (CPU, RAM, Disk, I/O Devices)</text>
+
+          <!-- Arrows -->
+          <line x1="300" y1="68" x2="300" y2="84" stroke="#888" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="300" y1="132" x2="300" y2="148" stroke="#888" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="300" y1="196" x2="300" y2="212" stroke="#888" stroke-width="2" marker-end="url(#arr)"/>
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#888"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="diagram-caption">Fig 1.1 — Operating System as a resource manager and abstraction layer</div>
+      </div>
+
+</section>
+
+    <!-- 1.2 Types -->
+    <section class="topic-section" id="u1-types">
+
+      <h2 class="topic-title">1.2 Types of Operating Systems</h2>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>1. Simple Batch Systems</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> The earliest computers were large, expensive, and lacked interactive terminals. Users prepared jobs on punch cards or magnetic tapes and handed them to a human operator. To speed up processing, the operator would batch together jobs with similar requirements. A special program called the <em>resident monitor</em> sequenced the execution of these batches.</p>
+        <p><strong>Working Mechanism:</strong> Jobs were read into a magnetic tape, taken to the main computer, and executed one by one. The output was written to another tape and then printed. The user had absolutely no interaction with the job once it was submitted.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> Reduces idle time between jobs by automating job sequencing. Shifts the burden of job transition from humans to the computer.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> Poor CPU utilization because mechanical I/O devices were much slower than the electronic CPU. The CPU frequently remained idle waiting for I/O operations to complete. No interactive debugging.</div>
+          <div class="kp-item"><strong>Examples:</strong> IBM 7090, IBM 360 early OS, FMS (FORTRAN Monitor System).</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>2. Multiprogrammed Batch Systems</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Introduced to overcome the CPU idle time problem of Simple Batch Systems. The OS keeps multiple jobs (a subset of the total jobs in the job pool) in memory simultaneously. The CPU is multiplexed among them.</p>
+        <p><strong>Working Mechanism:</strong> When a process needs to perform an I/O operation, the CPU does not sit idle; instead, the OS switches the CPU to another process in memory. When the I/O completes, the original process becomes ready again. This ensures that the CPU always has something to execute.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> Significantly higher CPU and resource utilization. Increased system throughput.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> Requires complex OS features like memory management (to allocate space for multiple jobs), CPU scheduling algorithms, and disk storage management. Still lacks user interactivity.</div>
+          <div class="kp-item"><strong>Examples:</strong> IBM OS/360, early UNIX systems.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>3. Time-Sharing Systems (Multitasking)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> A logical extension of multiprogramming. Multiple users access the system simultaneously through terminals. The CPU is rapidly switched between user programs (every few milliseconds), creating the illusion that each user has a dedicated machine.</p>
+        <p><strong>Working Mechanism:</strong> Uses CPU scheduling and multiprogramming to provide each user with a small portion of a time-shared computer. Programs are rapidly swapped in and out of memory to the disk.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> Provides interactive computing. Quick response times. Reduces CPU idle time further while allowing multiple concurrent users.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> Complex to implement. Requires advanced memory management (Virtual Memory) to handle jobs larger than physical RAM. Requires robust file systems and data protection due to multiple users.</div>
+          <div class="kp-item"><strong>Examples:</strong> UNIX, MULTICS, Windows NT.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>4. Parallel Systems (Multiprocessor Systems)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Systems possessing two or more processors in close communication, sharing the computer bus, clock, memory, and peripheral devices. Also known as <em>tightly coupled systems</em>.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Symmetric Multiprocessing (SMP):</strong> Each processor runs an identical copy of the operating system. Processors communicate as peers. Most modern operating systems support SMP.</div>
+          <div class="kp-item"><strong>Asymmetric Multiprocessing (AMP):</strong> One processor acts as the master, distributing tasks to slave processors. A boss-worker relationship.</div>
+          <div class="kp-item"><strong>Advantages:</strong> Increased throughput (more work done in less time), economy of scale (cheaper than multiple single-processor systems as they share peripherals), and increased reliability (graceful degradation or fault tolerance).</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>5. Distributed Systems</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> A collection of physically separate, independent computers networked together to provide users with access to the various resources the system maintains. Also called <em>loosely coupled systems</em>.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Working Mechanism:</strong> Processors do not share memory or a clock. They communicate via high-speed networks. To the user, a distributed OS appears as a single centralized OS.</div>
+          <div class="kp-item"><strong>Advantages:</strong> Resource sharing (printers, databases), computation speedup (load sharing), extremely high reliability, and seamless communication.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> Highly complex network setup, security vulnerabilities over networks, and dependence on network reliability.</div>
+          <div class="kp-item"><strong>Examples:</strong> Cloud Computing backends, LOCUS, modern clustered environments.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>6. Real-Time Systems</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Used when there are rigid time requirements on the operation of a processor or the flow of data. Correctness depends not only on the logical result but on the time it is delivered.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Hard Real-Time Systems:</strong> Guarantees that critical tasks complete on time. Missing a deadline results in total system failure (e.g., pacemakers, industrial control systems, weapon systems). These often lack virtual memory to avoid page fault delays.</div>
+          <div class="kp-item"><strong>Soft Real-Time Systems:</strong> Critical real-time tasks get priority over others, but missing a deadline only degrades performance, it doesn't cause failure (e.g., streaming video, virtual reality, online transaction processing).</div>
+          <div class="kp-item"><strong>Examples:</strong> VxWorks, QNX, RTLinux.</div>
+        </div>
+      </div>
+
+      <h3>Comparison Summary of OS Types</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Type</th><th>CPU Utilization</th><th>User Interaction</th><th>Key Characteristic</th><th>Example Use Case</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Simple Batch</td><td>Very Low</td><td>None</td><td>No direct user access during execution</td><td>Legacy mainframe processing</td></tr>
+            <tr><td>Multiprogrammed</td><td>High</td><td>None</td><td>Context switches on I/O wait</td><td>Large scale batch processing</td></tr>
+            <tr><td>Time-Sharing</td><td>High</td><td>High / Interactive</td><td>Time-slicing / quantum-based allocation</td><td>Multi-user servers, modern desktops</td></tr>
+            <tr><td>Parallel</td><td>Very High</td><td>Varies</td><td>Shared memory and bus across CPUs</td><td>High-performance computing (HPC)</td></tr>
+            <tr><td>Distributed</td><td>Varies</td><td>Interactive</td><td>Independent nodes communicating via network</td><td>Cloud infrastructure, microservices</td></tr>
+            <tr><td>Real-Time</td><td>Dedicated</td><td>Minimal</td><td>Strict deadline enforcement</td><td>Embedded systems, medical devices</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+</section>
+
+    <!-- 1.3 OS Services & System Calls -->
+    <section class="topic-section" id="u1-services">
+
+      <h2 class="topic-title">1.3 OS Services & System Calls</h2>
+
+      <h3>Operating System Services</h3>
+      <p>An operating system provides an environment for the execution of programs. It provides certain services to programs and to the users of those programs. These services are provided for the convenience of the programmer, to make the programming task easier.</p>
+      
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>User Interface</strong></td><td>Almost all operating systems have a user interface (UI). This can be a Command-Line Interface (CLI), a Batch Interface, or most commonly, a Graphical User Interface (GUI) with windows, pointers, and menus.</td></tr>
+            <tr><td><strong>Program Execution</strong></td><td>The system must be able to load a program into memory and run that program. The program must be able to end its execution, either normally or abnormally (indicating error).</td></tr>
+            <tr><td><strong>I/O Operations</strong></td><td>A running program may require I/O, which may involve a file or an I/O device. For specific devices, special functions may be desired. Users cannot directly control I/O devices; the OS must provide a means to do so.</td></tr>
+            <tr><td><strong>File-System Manipulation</strong></td><td>Programs need to read and write files and directories. They also need to create and delete them by name, search for a given file, and list file information. Finally, some programs include permissions management to allow or deny access to files.</td></tr>
+            <tr><td><strong>Communications</strong></td><td>There are many circumstances in which one process needs to exchange information with another process. Such communication may occur between processes that are executing on the same computer or between processes that are executing on different computer systems tied together by a computer network. Implemented via <em>Shared Memory</em> or <em>Message Passing</em>.</td></tr>
+            <tr><td><strong>Error Detection</strong></td><td>The OS needs to be constantly aware of possible errors. Errors may occur in the CPU and memory hardware, in I/O devices, or in the user program. For each type of error, the OS should take the appropriate action to ensure correct and consistent computing.</td></tr>
+            <tr><td><strong>Resource Allocation</strong></td><td>When multiple users or multiple jobs are running concurrently, resources must be allocated to each of them. Resources include CPU cycles, main memory, and file storage.</td></tr>
+            <tr><td><strong>Accounting</strong></td><td>We want to keep track of which users use how much and what kinds of computer resources. This record keeping may be used for accounting (billing users) or simply for accumulating usage statistics.</td></tr>
+            <tr><td><strong>Protection and Security</strong></td><td>Protection involves ensuring that all access to system resources is controlled. Security of the system from outsiders requires user authentication, defending external I/O devices from invalid access attempts, and recording all such connections for detection of break-ins.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>System Calls</h3>
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>System Calls</strong> provide the programmatic interface to the services made available by an operating system. They are generally written in C and C++, though some low-level tasks may need to be written in assembly-language instructions.
+      </div>
+      <p>System calls act as the bridge between user-space applications and the kernel. When a program needs a service from the OS (like reading a file or creating a process), it makes a system call. This triggers a hardware trap that shifts the CPU from user mode to kernel mode.</p>
+
+      <h4>Categories of System Calls</h4>
+      <div class="card-grid">
+        <div class="func-card">
+          <div class="func-icon">⚙</div>
+          <div class="func-name">Process Control</div>
+          <div class="func-desc">Used to create and manage processes. Examples: <code>fork()</code> (create new process), <code>exec()</code> (load program), <code>exit()</code> (terminate), <code>wait()</code> (wait for child process).</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">📄</div>
+          <div class="func-name">File Management</div>
+          <div class="func-desc">Used to manipulate files. Examples: <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code>, <code>unlink()</code> (delete file).</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">🔌</div>
+          <div class="func-name">Device Management</div>
+          <div class="func-desc">Used to request and release devices, read, write, and reposition. Examples: <code>ioctl()</code>, <code>read()</code>, <code>write()</code> on device special files.</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">📊</div>
+          <div class="func-name">Information Maintenance</div>
+          <div class="func-desc">Used to transfer information between the user program and the operating system. Examples: <code>getpid()</code> (get process ID), <code>alarm()</code>, <code>sleep()</code>, <code>date/time</code> functions.</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">🌐</div>
+          <div class="func-name">Communication</div>
+          <div class="func-desc">Used for interprocess communication. Examples: <code>pipe()</code>, <code>socket()</code>, <code>send()</code>, <code>recv()</code>, <code>shmget()</code> (shared memory).</div>
+        </div>
+        <div class="func-card">
+          <div class="func-icon">🔒</div>
+          <div class="func-name">Protection</div>
+          <div class="func-desc">Used to manage access control. Examples: <code>chmod()</code>, <code>chown()</code>.</div>
+        </div>
+      </div>
+
+      <!-- Diagram: System Call Flow -->
+      <h3>System Call Execution Flow (Dual-Mode Operation)</h3>
+      <p>Modern processors support at least two modes of operation: <strong>User Mode</strong> and <strong>Kernel Mode</strong> (Supervisor/Privileged Mode). This dual-mode operation protects the OS from errant users.</p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+          <rect x="20" y="20" width="160" height="60" rx="8" fill="#7c6bff" opacity="0.2" stroke="#7c6bff" stroke-width="1.5"/>
+          <text x="100" y="47" text-anchor="middle" fill="#c5b9ff" font-family="Syne,sans-serif" font-size="13" font-weight="700">User Application</text>
+          <text x="100" y="65" text-anchor="middle" fill="#9380ff" font-family="DM Mono,monospace" font-size="11">User Mode (Mode bit = 1)</text>
+
+          <rect x="230" y="20" width="160" height="60" rx="8" fill="#f97316" opacity="0.2" stroke="#f97316" stroke-width="1.5"/>
+          <text x="310" y="47" text-anchor="middle" fill="#fdba74" font-family="Syne,sans-serif" font-size="13" font-weight="700">System Call Invoked</text>
+          <text x="310" y="65" text-anchor="middle" fill="#f97316" font-family="DM Mono,monospace" font-size="11">Software Trap (Interrupt)</text>
+
+          <rect x="440" y="20" width="160" height="60" rx="8" fill="#22d3a5" opacity="0.15" stroke="#22d3a5" stroke-width="1.5"/>
+          <text x="520" y="47" text-anchor="middle" fill="#6ee7d5" font-family="Syne,sans-serif" font-size="13" font-weight="700">OS Kernel Routine</text>
+          <text x="520" y="65" text-anchor="middle" fill="#22d3a5" font-family="DM Mono,monospace" font-size="11">Kernel Mode (Mode bit = 0)</text>
+
+          <!-- Arrows -->
+          <line x1="180" y1="50" x2="228" y2="50" stroke="#888" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="390" y1="50" x2="438" y2="50" stroke="#888" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Return arrow -->
+          <path d="M520,80 Q520,140 310,140 Q100,140 100,80" fill="none" stroke="#3f8cff" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arb)"/>
+          <text x="310" y="158" text-anchor="middle" fill="#60a5fa" font-family="Syne,sans-serif" font-size="11">Restore Mode bit to 1 & Return to User Mode</text>
+          <defs>
+            <marker id="arb" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M8,0 L0,4 L8,8 Z" fill="#3f8cff"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="diagram-caption">Fig 1.2 — System Call Execution changing CPU Modes</div>
+      </div>
+      <p>When a system call is made, the hardware mode bit is flipped to 0 (Kernel Mode). The OS verifies the parameters, executes the privileged instruction, and then flips the mode bit back to 1 (User Mode) before returning control to the user application.</p>
+
+</section>
+
+    <!-- 1.4 OS Structure -->
+    <section class="topic-section" id="u1-structure">
+      <h2 class="topic-title">1.4 Operating System Structure</h2>
+      <p>As operating systems have grown in complexity, their internal structure has evolved. Different approaches to structuring an OS offer various trade-offs between performance, modularity, and reliability.</p>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>1. Simple Structure (Monolithic Unstructured)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Early operating systems like MS-DOS did not have a well-defined structure. The interfaces and levels of functionality were not well separated. Applications were able to access basic I/O routines directly to write to the display and disk drives.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> High performance due to very little overhead.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> No dual-mode operation or hardware protection. A single rogue program could crash the entire system. Very difficult to maintain and scale.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>2. Layered Approach</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> The OS is broken into a number of layers (levels). The bottom layer (Layer 0) is the hardware; the highest layer (Layer N) is the user interface.</p>
+        <p>The main property of this approach is modularity: a layer uses functions and services <em>only</em> of lower-level layers. It hides the existence of data structures, operations, and hardware from higher layers.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> Simplicity of construction and debugging. If an error is found during the debugging of a layer, the error must be on that layer, because the layers below it are already debugged.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> Appropriately defining the layers is difficult (e.g., the backing-store driver needs to be below the memory management routine, as memory management requires backing store). Less efficient than other types; a user program request might have to pass through multiple layers, adding overhead to every system call.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>3. Monolithic Kernel</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> All OS services (process management, memory management, file system, device drivers) run along with the main kernel thread in a single address space.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> Extremely fast and efficient because communication between components happens via direct function calls within the same address space.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> A bug in any component (like a faulty device driver) can crash the entire kernel. Difficult to maintain as the code base grows.</div>
+          <div class="kp-item"><strong>Examples:</strong> Original UNIX, Linux (though Linux uses Loadable Kernel Modules to mitigate this).</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>4. Microkernel</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Structures the OS by removing all nonessential components from the kernel and implementing them as system and user-level programs. The result is a smaller kernel. The microkernel typically provides only minimal process and memory management, in addition to a communication facility (Message Passing).</p>
+        <p>User programs and system services (like file servers, device drivers) communicate using message passing via the microkernel.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> Highly modular and extensible. Adding a new service doesn't require modifying the kernel. More secure and reliable—if a service fails, the rest of the OS remains untouched.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> Performance overhead of user space to kernel space communication (context switching and message passing).</div>
+          <div class="kp-item"><strong>Examples:</strong> Mach (basis for macOS), QNX, MINIX.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>5. Hybrid Systems</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Most modern operating systems do not adopt a single pure model. They combine different structures to gain performance, security, and usability needs.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Windows NT/10/11:</strong> Largely monolithic for performance but retains some microkernel properties for subsystem personalities.</div>
+          <div class="kp-item"><strong>macOS (Darwin):</strong> Uses the Mach microkernel for memory and thread management, combined with a BSD UNIX monolithic kernel for file systems and networking.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 Virtual Machines -->
+    <section class="topic-section" id="u1-vm">
+      <h2 class="topic-title">1.5 Virtual Machines</h2>
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        A <strong>Virtual Machine (VM)</strong> is an isolated software container that operates like a physical computer. It takes the layered approach to its logical conclusion by treating hardware and the operating system kernel as though they were all hardware.
+      </div>
+      <p>The software that creates and runs virtual machines is called a <strong>Hypervisor</strong> or <strong>Virtual Machine Monitor (VMM)</strong>. The VMM creates the illusion that a process has its own processor with its own (virtual) memory.</p>
+
+      <h3>Types of Hypervisors</h3>
+      <div class="key-points">
+        <div class="kp-item"><strong>Type 1 Hypervisor (Bare-Metal):</strong> Runs directly on the host's hardware to control the hardware and to manage guest operating systems. It acts like a highly specialized, minimal OS. Highly efficient and secure. <br/><em>Examples:</em> VMware ESXi, Microsoft Hyper-V, Xen.</div>
+        <div class="kp-item"><strong>Type 2 Hypervisor (Hosted):</strong> Runs as a software application on top of a conventional host operating system. The host OS provides hardware drivers and services. Less efficient due to the overhead of the host OS, but easier to set up on personal computers. <br/><em>Examples:</em> VMware Workstation, Oracle VirtualBox.</div>
+      </div>
+
+      <h3>Benefits of Virtualization</h3>
+      <ul>
+        <li><strong>Resource Consolidation:</strong> Multiple VMs can run on a single physical server, maximizing hardware utilization and reducing costs (the backbone of Cloud Computing).</li>
+        <li><strong>Isolation and Security:</strong> Each VM is completely isolated. If a guest OS crashes or gets infected by malware, the host OS and other VMs are unaffected.</li>
+        <li><strong>Testing and Development:</strong> Developers can test applications on multiple OS environments simultaneously without needing separate physical machines.</li>
+        <li><strong>System Migration (Live Migration):</strong> A running VM can be moved from one physical server to another without downtime.</li>
+      </ul>
+    </section>
+
+    <!-- 1.6 Process Management in OS -->
+    <section class="topic-section" id="u1-process">
+      <h2 class="topic-title">1.6 Process Management</h2>
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        A <strong>Process</strong> is a program in execution. A program is a passive entity (a file containing a list of instructions stored on disk), whereas a process is an active entity, with a program counter specifying the next instruction to execute and a set of associated resources.
+      </div>
+
+      <h3>Memory Layout of a Process</h3>
+      <p>When a program is loaded into memory, it is organized into the following sections:</p>
+      <ul>
+        <li><strong>Text Section:</strong> The executable code (instructions).</li>
+        <li><strong>Data Section:</strong> Global and static variables initialized by the programmer.</li>
+        <li><strong>Heap:</strong> Memory that is dynamically allocated during run time (e.g., using `malloc` in C or `new` in Java).</li>
+        <li><strong>Stack:</strong> Temporary data storage for function parameters, return addresses, and local variables.</li>
+      </ul>
+
+      <h3>Process States</h3>
+      <p>As a process executes, it changes state. The state indicates its current activity:</p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+          <!-- States -->
+          <circle cx="80" cy="100" r="40" fill="#7c6bff" opacity="0.25" stroke="#7c6bff" stroke-width="1.5"/>
+          <text x="80" y="96" text-anchor="middle" fill="#c5b9ff" font-family="Syne" font-size="12" font-weight="700">New</text>
+
+          <circle cx="220" cy="60" r="40" fill="#3f8cff" opacity="0.2" stroke="#3f8cff" stroke-width="1.5"/>
+          <text x="220" y="56" text-anchor="middle" fill="#93c5fd" font-family="Syne" font-size="12" font-weight="700">Ready</text>
+
+          <circle cx="380" cy="60" r="40" fill="#22d3a5" opacity="0.2" stroke="#22d3a5" stroke-width="1.5"/>
+          <text x="380" y="56" text-anchor="middle" fill="#6ee7d5" font-family="Syne" font-size="12" font-weight="700">Running</text>
+
+          <circle cx="530" cy="60" r="40" fill="#f97316" opacity="0.2" stroke="#f97316" stroke-width="1.5"/>
+          <text x="530" y="56" text-anchor="middle" fill="#fdba74" font-family="Syne" font-size="12" font-weight="700">Waiting</text>
+
+          <circle cx="530" cy="150" r="40" fill="#ec4899" opacity="0.15" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="530" y="146" text-anchor="middle" fill="#f9a8d4" font-family="Syne" font-size="12" font-weight="700">Terminated</text>
+
+          <!-- Arrows -->
+          <line x1="118" y1="75" x2="178" y2="65" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="260" y1="60" x2="338" y2="60" stroke="#22d3a5" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="338" y1="72" x2="260" y2="72" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+          <line x1="418" y1="60" x2="488" y2="60" stroke="#f97316" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="490" y1="78" x2="418" y2="68" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+          <line x1="530" y1="100" x2="530" y2="110" stroke="#ec4899" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Labels -->
+          <text x="150" y="58" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="9">admitted</text>
+          <text x="300" y="52" text-anchor="middle" fill="#22d3a5" font-family="DM Mono" font-size="9">scheduler dispatch</text>
+          <text x="300" y="84" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="9">interrupt / preempt</text>
+          <text x="454" y="52" text-anchor="middle" fill="#f97316" font-family="DM Mono" font-size="9">I/O or event wait</text>
+          <text x="548" y="108" text-anchor="middle" fill="#ec4899" font-family="DM Mono" font-size="9">exit</text>
+        </svg>
+        <div class="diagram-caption">Fig 1.3 — The 5-State Process Model</div>
+      </div>
+      <div class="key-points">
+        <div class="kp-item"><strong>New:</strong> The process is being created.</div>
+        <div class="kp-item"><strong>Ready:</strong> The process is waiting to be assigned to a processor.</div>
+        <div class="kp-item"><strong>Running:</strong> Instructions are being executed by the CPU.</div>
+        <div class="kp-item"><strong>Waiting (Blocked):</strong> The process is waiting for some event to occur (such as an I/O completion or reception of a signal).</div>
+        <div class="kp-item"><strong>Terminated:</strong> The process has finished execution.</div>
+      </div>
+
+      <h3>Process Control Block (PCB)</h3>
+      <p>Each process is represented in the operating system by a <strong>Process Control Block (PCB)</strong>, also called a task control block. It serves as the repository for any information that may vary from process to process. It contains:</p>
+      <ul>
+        <li><strong>Process State:</strong> The state may be new, ready, running, waiting, halted, and so on.</li>
+        <li><strong>Program Counter:</strong> Indicates the address of the next instruction to be executed for this process.</li>
+        <li><strong>CPU Registers:</strong> Accumulators, index registers, stack pointers, and general-purpose registers. State must be saved along with the PC when an interrupt occurs, to allow the process to be continued correctly afterward.</li>
+        <li><strong>CPU-Scheduling Information:</strong> Includes process priority, pointers to scheduling queues.</li>
+        <li><strong>Memory-Management Information:</strong> Include the value of the base and limit registers, the page tables, or the segment tables.</li>
+        <li><strong>Accounting Information:</strong> Amount of CPU and real time used, time limits, account numbers, job or process numbers.</li>
+        <li><strong>I/O Status Information:</strong> List of I/O devices allocated to the process, a list of open files, etc.</li>
+      </ul>
+
+      <h3>Context Switching</h3>
+      <p>Interrupts cause the OS to change a CPU from its current task and to run a kernel routine. When switching the CPU to another process, the system must save the state of the old process and load the saved state for the new process via a <strong>context switch</strong>. Context-switch time is pure overhead, because the system does no useful work while switching. Its speed depends heavily on hardware support.</p>
+    </section>
+
+    <!-- Unit I Exam Qs -->
+    <section class="topic-section exam-section" id="u1-exam">
+      <h2 class="topic-title">📋 Unit I — Frequently Asked Exam Questions</h2>
+      <div class="exam-list">
+        <div class="exam-q"><span class="eq-num">Q1</span> What is an Operating System? Explain its need and functions in detail. <span class="eq-marks">[10 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q2</span> Differentiate between Simple Batch Systems and Multiprogrammed Batch Systems. <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q3</span> Explain Time-Sharing Operating Systems with its characteristics and examples. <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q4</span> What are System Calls? Explain their types with examples. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q5</span> Compare Monolithic Kernel and Microkernel OS structure. <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q6</span> What is a Virtual Machine? Explain Type 1 and Type 2 hypervisors. <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q7</span> Draw and explain the Process State Diagram. What is a PCB? <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q8</span> Differentiate between Parallel and Distributed Operating Systems. <span class="eq-marks">[4 marks]</span></div>
+      </div>
+      <div class="summary-box">
+        <div class="sum-title">⚡ Quick Revision — Unit I</div>
+        <ul>
+          <li>OS = intermediary between user and hardware; provides abstraction and resource management.</li>
+          <li>6 types: Simple Batch → Multiprogrammed Batch → Time-Sharing → Parallel → Distributed → Real-Time.</li>
+          <li>System Calls = interface to request OS kernel services (process control, file, device, IPC).</li>
+          <li>OS structures: Simple, Layered, Monolithic, Microkernel.</li>
+          <li>PCB stores all info about a process; process has 5 states: New, Ready, Running, Waiting, Terminated.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         UNIT II
+    ═══════════════════════════════════════════════ -->
+    <div class="unit-header" id="unit-2">
+      <div class="unit-number">Unit II</div>
+      <div class="unit-title-main">CPU Scheduling, Synchronization & Deadlocks</div>
+    </div>
+
+    <section class="topic-section" id="u2-scheduling">
+
+      <h2 class="topic-title">2.1 CPU Scheduling — Detailed Concepts</h2>
+
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>CPU Scheduling</strong> is the basis of multiprogrammed operating systems. By switching the CPU among processes, the OS can make the computer more productive. The objective is to have some process running at all times to maximize CPU utilization.
+      </div>
+
+      <h3>CPU-I/O Burst Cycle</h3>
+      <p>Process execution consists of an alternating cycle of CPU execution and I/O wait. Processes alternate between these two states:</p>
+      <ul>
+        <li><strong>CPU Burst:</strong> Time spent computing.</li>
+        <li><strong>I/O Burst:</strong> Time spent waiting for an I/O operation to complete.</li>
+      </ul>
+      <p>Processes can be classified as:</p>
+      <div class="key-points">
+        <div class="kp-item"><strong>I/O-Bound Process:</strong> Spends more time doing I/O than computations, many short CPU bursts.</div>
+        <div class="kp-item"><strong>CPU-Bound Process:</strong> Spends more time doing computations, few very long CPU bursts.</div>
+      </div>
+      <p>An effective scheduling algorithm must balance these two types to keep both the CPU and I/O devices busy.</p>
+
+      <h3>Types of CPU Schedulers</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scheduler Type</th><th>Also known as</th><th>Function</th><th>Frequency of execution</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Long-term Scheduler</strong></td><td>Job Scheduler</td><td>Selects processes from the job pool and loads them into memory for execution. Controls the <em>degree of multiprogramming</em>.</td><td>Executes infrequently (seconds/minutes).</td></tr>
+            <tr><td><strong>Short-term Scheduler</strong></td><td>CPU Scheduler</td><td>Selects from among the processes in the ready queue and allocates the CPU to one of them.</td><td>Executes very frequently (milliseconds). Must be highly efficient.</td></tr>
+            <tr><td><strong>Medium-term Scheduler</strong></td><td>Swapper</td><td>Removes processes from memory (swaps out to disk) and later reinstates them (swaps in) to balance memory load.</td><td>Executes as needed to manage memory over-commitment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Preemptive vs. Non-Preemptive Scheduling</h3>
+      <p>CPU scheduling decisions may take place under four circumstances:</p>
+      <ol>
+        <li>When a process switches from running to waiting state (e.g., I/O request).</li>
+        <li>When a process switches from running to ready state (e.g., an interrupt occurs).</li>
+        <li>When a process switches from waiting to ready state (e.g., I/O completion).</li>
+        <li>When a process terminates.</li>
+      </ol>
+      <p><strong>Non-Preemptive (Cooperative):</strong> Scheduling takes place only under circumstances 1 and 4. Once the CPU is given to a process, it holds the CPU until it releases it by terminating or switching to the waiting state. Eliminates race conditions but can cause starvation if a process hangs.</p>
+      <p><strong>Preemptive:</strong> Scheduling can take place under all four circumstances. The OS can forcefully take the CPU away from a running process. Requires careful handling of shared data to avoid race conditions, but allows responsive interactive systems.</p>
+
+      <h3>The Dispatcher</h3>
+      <p>The <strong>Dispatcher</strong> is the module that gives control of the CPU to the process selected by the short-term scheduler. Its functions include:</p>
+      <ul>
+        <li>Switching context (saving the state of the old process and loading the state of the new one).</li>
+        <li>Switching to user mode.</li>
+        <li>Jumping to the proper location in the user program to restart it.</li>
+      </ul>
+      <p>The time it takes for the dispatcher to stop one process and start another is called the <strong>Dispatch Latency</strong>, which should be as fast as possible.</p>
+
+      <h3>Scheduling Criteria</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterion</th><th>Description</th><th>Optimization Goal</th></tr></thead>
+          <tbody>
+            <tr><td>CPU Utilization</td><td>Percentage of time the CPU is actively executing instructions.</td><td>Maximize (Aim for 40% light load to 90% heavy load)</td></tr>
+            <tr><td>Throughput</td><td>The number of processes completed per unit of time.</td><td>Maximize</td></tr>
+            <tr><td>Turnaround Time</td><td>Total time from process submission to process completion. Includes waiting, executing, and I/O times.</td><td>Minimize</td></tr>
+            <tr><td>Waiting Time</td><td>Total time a process spends waiting in the ready queue. The scheduler only affects this metric directly.</td><td>Minimize</td></tr>
+            <tr><td>Response Time</td><td>Time from the submission of a request until the <em>first response</em> is produced (crucial for interactive systems).</td><td>Minimize</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="def-box" style="margin-top:1rem">
+        <div class="def-label">Important Formulas for Numerical Problems</div>
+        <code>Turnaround Time (TAT) = Completion Time − Arrival Time</code><br/>
+        <code>Waiting Time (WT) = Turnaround Time − Burst Time</code><br/>
+        <code>Response Time = First CPU Allocation Time - Arrival Time</code><br/>
+        <code>Average Waiting Time = Sum of all Waiting Times / Total Number of Processes</code>
+      </div>
+
+</section>
+
+    <section class="topic-section" id="u2-algos">
+      <h2 class="topic-title">2.2 Scheduling Algorithms</h2>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>1. First-Come, First-Served (FCFS)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> The simplest CPU-scheduling algorithm. The process that requests the CPU first is allocated the CPU first. It is managed with a FIFO queue. When a process enters the ready queue, its PCB is linked onto the tail of the queue.</p>
+        <p><strong>Type:</strong> Non-preemptive. Once the CPU has been allocated to a process, that process keeps the CPU until it releases it, either by terminating or by requesting I/O.</p>
+        <p><strong>Example:</strong> Consider processes P1, P2, and P3 arriving at time 0 with burst times of 24, 3, and 3 milliseconds, respectively. If they arrive in the order P1, P2, P3:</p>
+        <div class="code-block">
+Gantt Chart:
+|------ P1 ------|-- P2 --|-- P3 --|
+0                24       27       30
+
+Waiting Time: P1=0, P2=24, P3=27
+Average Waiting Time = (0 + 24 + 27) / 3 = 17ms</div>
+        <p>If they arrived in the order P2, P3, P1, the average waiting time would be just 3ms.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Convoy Effect:</strong> Short processes wait behind a long process. This lowers CPU and device utilization, as the CPU-bound process holds the CPU while I/O-bound processes wait.</div>
+          <div class="kp-item">FCFS is not suitable for time-sharing systems where it is important that each user gets a share of the CPU at regular intervals.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>2. Shortest-Job-First (SJF)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Associates with each process the length of its next CPU burst. When the CPU is available, it is assigned to the process that has the smallest next CPU burst. If two processes have the same length burst, FCFS is used to break the tie.</p>
+        <p>SJF is provably optimal; it gives the minimum average waiting time for a given set of processes.</p>
+        <p><strong>Types:</strong> Can be preemptive or non-preemptive. The preemptive version is called <strong>Shortest-Remaining-Time-First (SRTF)</strong>. If a new process arrives with CPU burst length less than remaining time of current executing process, preempt.</p>
+        <div class="code-block">
+Example of Non-Preemptive SJF:
+Processes (Arrival, Burst): P1(0,6), P2(0,8), P3(0,7), P4(0,3)
+Gantt: | P4 |   P1   |    P3    |     P2     |
+       0    3        9          16           24
+Average Waiting Time = (3 + 16 + 9 + 0) / 4 = 7ms</div>
+        <div class="key-points">
+          <div class="kp-item"><strong>Difficulty:</strong> Knowing the length of the next CPU request is impossible. It is usually estimated using exponential averaging based on past bursts.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>3. Priority Scheduling</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> A priority (an integer) is associated with each process. The CPU is allocated to the process with the highest priority (e.g., lowest integer = highest priority).</p>
+        <p>SJF is a special case of priority scheduling where priority is the inverse of the (predicted) next CPU burst.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Starvation (Indefinite Blocking):</strong> A major problem where low-priority processes are indefinitely blocked because there is always a steady stream of higher-priority processes.</div>
+          <div class="kp-item"><strong>Solution (Aging):</strong> Gradually increasing the priority of processes that wait in the system for a long time. For example, increase priority by 1 every 15 minutes.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>4. Round Robin (RR)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Designed specifically for time-sharing systems. Similar to FCFS, but preemption is added to switch between processes. A small unit of time, called a <em>time quantum</em> or <em>time slice</em> (usually 10 to 100 milliseconds), is defined.</p>
+        <p>The ready queue is treated as a circular queue. The scheduler allocates the CPU to each process for a time interval of up to 1 time quantum.</p>
+        <div class="code-block">
+Processes (Burst): P1(24), P2(3), P3(3) | Time Quantum = 4ms
+Gantt Chart:
+| P1 | P2 | P3 | P1 | P1 | P1 | P1 | P1 |
+0    4    7   10   14   18   22   26   30</div>
+        <div class="key-points">
+          <div class="kp-item"><strong>Performance:</strong> Depends heavily on the size of the time quantum.</div>
+          <div class="kp-item">If quantum is very large (infinite), RR is the same as FCFS.</div>
+          <div class="kp-item">If quantum is very small, RR is called processor sharing, but context-switch overhead increases drastically, degrading performance.</div>
+          <div class="kp-item">Rule of thumb: 80% of CPU bursts should be shorter than the time quantum.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>5. Multilevel Queue Scheduling</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Partitions the ready queue into several separate queues based on properties of the processes, such as memory size, process priority, or process type. (e.g., foreground interactive vs. background batch).</p>
+        <div class="key-points">
+          <div class="kp-item">Each queue has its own scheduling algorithm. Foreground might use RR, while background uses FCFS.</div>
+          <div class="kp-item">There must be scheduling <em>among</em> the queues, usually implemented as fixed-priority preemptive scheduling (e.g., foreground always has absolute priority over background).</div>
+          <div class="kp-item">Alternatively, time-slice among queues: e.g., 80% CPU time for foreground, 20% for background.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>6. Multilevel Feedback Queue</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> In Multilevel Queue, processes are permanently assigned to a queue. In Multilevel Feedback Queue, a process can move between various queues; aging can be implemented this way.</p>
+        <div class="key-points">
+          <div class="kp-item">Idea: Separate processes according to the characteristics of their CPU bursts. If a process uses too much CPU time, it will be moved to a lower-priority queue. This leaves I/O-bound and interactive processes in the higher-priority queues.</div>
+          <div class="kp-item">If a process waits too long in a lower-priority queue, it may be moved to a higher-priority queue (aging).</div>
+          <div class="kp-item">It is the most complex algorithm to configure as it requires defining the number of queues, the scheduling algorithms for each, and the criteria for upgrading/demoting a process.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="u2-sync">
+      <h2 class="topic-title">2.3 Process Synchronization</h2>
+
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>Process Synchronization</strong> is the coordination of execution of multiple processes in a multi-process system to ensure that they access shared resources (like variables, memory, files) in a predictable and consistent manner. Without it, race conditions occur.
+      </div>
+
+      <h3>Race Condition</h3>
+      <p>A <strong>race condition</strong> occurs when several processes access and manipulate the same data concurrently, and the outcome of the execution depends on the particular order in which the access takes place. To prevent race conditions, concurrent processes must be synchronized.</p>
+
+      <h3>The Critical-Section Problem</h3>
+      <p>Consider a system consisting of <em>n</em> processes. Each process has a segment of code, called a <strong>Critical Section</strong>, in which the process may be changing common variables, updating a table, writing a file, etc.</p>
+      <p><strong>The problem:</strong> Design a protocol that the processes can use to cooperate. When one process is executing in its critical section, no other process is allowed to execute in its critical section.</p>
+
+      <p><strong>Three requirements for a valid solution:</strong></p>
+      <div class="key-points">
+        <div class="kp-item"><strong>1. Mutual Exclusion:</strong> If process Pi is executing in its critical section, then no other processes can be executing in their critical sections.</div>
+        <div class="kp-item"><strong>2. Progress:</strong> If no process is in its critical section and some processes wish to enter their critical sections, only those processes not executing in their remainder sections can participate in deciding who will enter next, and this selection cannot be postponed indefinitely.</div>
+        <div class="kp-item"><strong>3. Bounded Waiting:</strong> There must be a bound (limit) on the number of times that other processes are allowed to enter their critical sections after a process has made a request to enter its critical section and before that request is granted.</div>
+      </div>
+
+      <h3>Software vs Hardware Solutions</h3>
+      <p>Software solutions like Peterson's Solution work for two processes but are complex. Modern hardware provides atomic instructions to help solve synchronization: <code>test_and_set()</code> and <code>compare_and_swap()</code>. These execute as one uninterruptible unit.</p>
+
+      <h3>Mutex Locks</h3>
+      <p>To protect critical sections, OS designers provide software tools. The simplest is a <strong>Mutex Lock</strong> (Mutual Exclusion). A process must acquire the lock before entering the critical section; it releases the lock when it exits.</p>
+      <p><strong>Drawback:</strong> Requires <em>busy waiting</em> (a spinlock). While a process is in its critical section, any other process trying to enter must loop continuously in the call to acquire, wasting CPU cycles.</p>
+
+      <h3>Semaphores</h3>
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        A <strong>Semaphore</strong> (introduced by Dijkstra) is an integer variable <em>S</em> that, apart from initialization, is accessed only through two standard atomic operations: <code>wait()</code> and <code>signal()</code>.
+      </div>
+      <div class="code-block">
+wait(S) {
+    while (S <= 0)
+        ; // busy wait
+    S--;
+}
+
+signal(S) {
+    S++;
+}</div>
+      <div class="key-points">
+        <div class="kp-item"><strong>Binary Semaphore:</strong> Value can range only between 0 and 1. Behaves similar to a mutex lock.</div>
+        <div class="kp-item"><strong>Counting Semaphore:</strong> Value can range over an unrestricted domain. Used to control access to a given resource consisting of a finite number of instances. The semaphore is initialized to the number of resources available.</div>
+        <div class="kp-item"><strong>No Busy Waiting:</strong> Instead of busy waiting, <code>wait()</code> can block the process and put it on a waiting queue. <code>signal()</code> removes a process from the queue and wakes it up.</div>
+      </div>
+
+      <h3>Classical Synchronization Problems</h3>
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>1. Bounded-Buffer (Producer-Consumer) Problem</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p>A producer generates data and places it in a buffer of size <em>N</em>. A consumer takes data from the buffer.</p>
+        <p><strong>Rules:</strong> Producer must wait if the buffer is full. Consumer must wait if the buffer is empty. Mutual exclusion is required when adding or removing items.</p>
+        <div class="code-block">
+Semaphores: mutex=1 (for buffer access), empty=N (slots available), full=0 (items available)
+
+Producer Process:                 Consumer Process:
+do {                              do {
+    // produce item                   wait(full);
+    wait(empty);                      wait(mutex);
+    wait(mutex);                      // remove item from buffer
+    // add item to buffer             signal(mutex);
+    signal(mutex);                    signal(empty);
+    signal(full);                     // consume item
+} while(true);                    } while(true);</div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>2. Readers-Writers Problem</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p>A database is shared among several concurrent processes. <strong>Readers</strong> only read the data. <strong>Writers</strong> read and write.</p>
+        <p><strong>Rules:</strong> Multiple readers can read at the same time. If a writer is writing, no other reader or writer may access the database (exclusive access).</p>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>3. Dining Philosophers Problem</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p>Five philosophers sit around a circular table. Between each philosopher is a chopstick (5 chopsticks total). To eat, a philosopher must pick up both the left and right chopsticks.</p>
+        <p><strong>Problem:</strong> If every philosopher picks up their left chopstick simultaneously, they will all wait forever for their right chopstick. This represents a classic <strong>deadlock</strong> and starvation problem in OS resource allocation.</p>
+      </div>
+    </section>
+
+    <section class="topic-section" id="u2-deadlock">
+      <h2 class="topic-title">2.4 Deadlocks</h2>
+
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        A <strong>Deadlock</strong> is a state in which a set of blocked processes each holds a resource and waits to acquire a resource held by another process in the set. The system comes to a standstill because no process can proceed.
+      </div>
+
+      <h3>System Model</h3>
+      <p>A system consists of a finite number of resources to be distributed among a number of competing processes. Resources are partitioned into several types (CPU cycles, memory space, I/O devices like printers). A process must request a resource, use it, and then release it.</p>
+
+      <h3>Necessary Conditions for Deadlock (Coffman Conditions)</h3>
+      <p>A deadlock situation can arise if and only if the following four conditions hold simultaneously in a system:</p>
+      <div class="card-grid">
+        <div class="func-card"><div class="func-icon">🔒</div><div class="func-name">1. Mutual Exclusion</div><div class="func-desc">At least one resource must be held in a non-sharable mode; that is, only one process at a time can use the resource.</div></div>
+        <div class="func-card"><div class="func-icon">⏳</div><div class="func-name">2. Hold and Wait</div><div class="func-desc">A process must be holding at least one resource and waiting to acquire additional resources that are currently being held by other processes.</div></div>
+        <div class="func-card"><div class="func-icon">🚫</div><div class="func-name">3. No Preemption</div><div class="func-desc">Resources cannot be preempted; a resource can be released only voluntarily by the process holding it, after that process has completed its task.</div></div>
+        <div class="func-card"><div class="func-icon">🔄</div><div class="func-name">4. Circular Wait</div><div class="func-desc">There must exist a set {P0, P1, ..., Pn} of waiting processes such that P0 is waiting for a resource held by P1, P1 is waiting for P2, and Pn is waiting for P0.</div></div>
+      </div>
+
+      <h3>Resource Allocation Graph (RAG)</h3>
+      <p>Deadlocks can be described precisely using a directed graph called a system resource-allocation graph.</p>
+      <ul>
+        <li><strong>Process Nodes:</strong> Represented as circles (P1, P2).</li>
+        <li><strong>Resource Nodes:</strong> Represented as rectangles (R1, R2). Dots inside represent instances of the resource.</li>
+        <li><strong>Request Edge:</strong> A directed edge from process Pi to resource Rj (Pi -> Rj).</li>
+        <li><strong>Assignment Edge:</strong> A directed edge from resource Rj to process Pi (Rj -> Pi).</li>
+      </ul>
+      <div class="key-points">
+        <div class="kp-item">If a graph contains no cycles, then no process in the system is deadlocked.</div>
+        <div class="kp-item">If a graph contains a cycle: 
+          <br>- If each resource type has exactly one instance, then a cycle implies a deadlock.
+          <br>- If each resource type has several instances, a cycle does <em>not necessarily</em> imply a deadlock (it is a necessary but not sufficient condition).</div>
+      </div>
+
+      <h3>Methods for Handling Deadlocks</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>Approach</th><th>Overhead</th></tr></thead>
+          <tbody>
+            <tr><td>Prevention</td><td>Constrain how requests can be made to ensure ≥1 Coffman condition never holds.</td><td>Low resource utilization, reduced throughput.</td></tr>
+            <tr><td>Avoidance</td><td>Require OS to have additional information about which resources a process will request. Dynamically check safe states.</td><td>Medium overhead (Banker's Algorithm).</td></tr>
+            <tr><td>Detection & Recovery</td><td>Allow deadlocks to occur, run an algorithm to detect them, and recover (e.g., kill process).</td><td>High overhead during recovery.</td></tr>
+            <tr><td>Ostrich Algorithm</td><td>Ignore the problem entirely and pretend deadlocks never occur in the system.</td><td>None (Used by Windows and Linux because deadlocks are rare).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Deadlock Avoidance — Banker's Algorithm</h3>
+      <p>The <strong>Banker's Algorithm</strong> (developed by Edsger Dijkstra) is used for deadlock avoidance in systems with multiple instances of each resource type. It ensures the system never enters an unsafe state.</p>
+      <div class="def-box">
+        <div class="def-label">Safe State</div>
+        A state is <strong>safe</strong> if the system can allocate resources to each process (up to its maximum) in some order and still avoid a deadlock. This order is called a <em>safe sequence</em>. If no such sequence exists, the state is <em>unsafe</em> (which might lead to deadlock).
+      </div>
+      <p><strong>Data Structures Required:</strong></p>
+      <ul>
+        <li><code>Available[m]</code>: Vector indicating the number of available resources of each type.</li>
+        <li><code>Max[n][m]</code>: Matrix defining the maximum demand of each process.</li>
+        <li><code>Allocation[n][m]</code>: Matrix defining the number of resources of each type currently allocated to each process.</li>
+        <li><code>Need[n][m]</code>: Matrix indicating the remaining resource need of each process. <code>Need[i][j] = Max[i][j] - Allocation[i][j]</code>.</li>
+      </ul>
+      <p>When a process requests resources, the system pretends to allocate them and runs the <strong>Safety Algorithm</strong>. If the resulting state is safe, the request is granted; if unsafe, the process must wait.</p>
+
+    </section>
+
+    <!-- Unit II Exam Qs -->
+    <section class="topic-section exam-section" id="u2-exam">
+      <h2 class="topic-title">📋 Unit II — Frequently Asked Exam Questions</h2>
+      <div class="exam-list">
+        <div class="exam-q"><span class="eq-num">Q1</span> Explain CPU scheduling criteria. Compare FCFS, SJF, and Round Robin with examples. <span class="eq-marks">[12 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q2</span> What is Round Robin scheduling? Explain with a suitable example and Gantt chart. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q3</span> Explain the Critical Section problem. What are the three requirements of its solution? <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q4</span> What is a semaphore? Explain binary and counting semaphores with examples. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q5</span> What is a deadlock? Explain the four necessary conditions (Coffman conditions). <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q6</span> Explain Banker's Algorithm for deadlock avoidance with a numerical example. <span class="eq-marks">[12 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q7</span> What is deadlock prevention? Explain methods to eliminate each Coffman condition. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q8</span> Describe the Dining Philosophers problem. How is it solved using semaphores? <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q9</span> Explain Multilevel Feedback Queue scheduling. How is it different from Multilevel Queue? <span class="eq-marks">[6 marks]</span></div>
+      </div>
+      <div class="summary-box">
+        <div class="sum-title">⚡ Quick Revision — Unit II</div>
+        <ul>
+          <li>Scheduling criteria: CPU util (max), Throughput (max), TAT/WT/RT (min).</li>
+          <li>FCFS: simple, convoy effect. SJF: optimal avg WT, needs burst time. RR: fair, time quantum.</li>
+          <li>Critical Section: Mutual Exclusion + Progress + Bounded Waiting.</li>
+          <li>Semaphore: P() = wait (decrement); V() = signal (increment).</li>
+          <li>Deadlock = 4 Coffman conditions all true simultaneously.</li>
+          <li>Banker's Algorithm: checks safe state before granting resources.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         UNIT III
+    ═══════════════════════════════════════════════ -->
+    <div class="unit-header" id="unit-3">
+      <div class="unit-number">Unit III</div>
+      <div class="unit-title-main">Memory, File & Device Management</div>
+    </div>
+
+    <section class="topic-section" id="u3-memory">
+      <h2 class="topic-title">3.1 Memory Management — Background</h2>
+
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>Memory Management</strong> is the OS function responsible for keeping track of memory usage, allocating memory to processes, and deallocating it when no longer needed.
+      </div>
+
+      <h3>Logical vs Physical Address Space</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>Logical Address</th><th>Physical Address</th></tr></thead>
+          <tbody>
+            <tr><td>Also called</td><td>Virtual Address</td><td>Real Address</td></tr>
+            <tr><td>Generated by</td><td>CPU</td><td>Memory Management Unit (MMU)</td></tr>
+            <tr><td>Visibility</td><td>Program sees it</td><td>Memory hardware sees it</td></tr>
+            <tr><td>Range</td><td>Logical Address Space</td><td>Physical Address Space</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <strong>Memory Management Unit (MMU)</strong> is a hardware device that maps logical addresses to physical addresses at runtime.</p>
+
+      <h3>Swapping</h3>
+      <p><strong>Swapping</strong> is the process of temporarily moving a process from main memory to a backing store (disk), freeing up memory for other processes. The process can be <em>swapped back in</em> later to continue execution. Provides the illusion of more memory than physically available.</p>
+
+      <h3>Contiguous Allocation</h3>
+      <p>Each process is allocated a single contiguous block of memory. The OS divides memory into fixed or variable-sized partitions.</p>
+      <div class="key-points">
+        <div class="kp-item"><strong>Fixed Partitioning:</strong> Memory divided into fixed-size blocks. Simple but leads to <em>internal fragmentation</em> (unused space within a partition).</div>
+        <div class="kp-item"><strong>Variable Partitioning:</strong> Partitions sized to fit each process. Leads to <em>external fragmentation</em> (scattered free space between partitions).</div>
+        <div class="kp-item"><strong>Fragmentation Solutions:</strong> <em>Compaction</em> (shuffle processes to combine free space) or use non-contiguous allocation (paging).</div>
+      </div>
+
+      <h3>Allocation Strategies</h3>
+      <div class="key-points">
+        <div class="kp-item"><strong>First Fit:</strong> Allocate the first hole that is big enough. Fast but may create many small holes at beginning.</div>
+        <div class="kp-item"><strong>Best Fit:</strong> Allocate the smallest hole that is big enough. Minimizes wasted space but slow and creates tiny leftover holes.</div>
+        <div class="kp-item"><strong>Worst Fit:</strong> Allocate the largest hole. Leaves largest remaining hole but generally performs poorly.</div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="u3-paging">
+      <h2 class="topic-title">3.2 Paging & Segmentation</h2>
+
+      <h3>Paging</h3>
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>Paging</strong> is a memory management scheme that eliminates external fragmentation by dividing physical memory into fixed-size frames and logical memory into equal-size pages.
+      </div>
+
+      <!-- Paging Diagram -->
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+          <!-- CPU -->
+          <rect x="20" y="80" width="100" height="50" rx="6" fill="#7c6bff" opacity="0.2" stroke="#7c6bff" stroke-width="1.5"/>
+          <text x="70" y="108" text-anchor="middle" fill="#c5b9ff" font-family="Syne" font-size="12" font-weight="700">CPU</text>
+          <text x="70" y="122" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="10">Logical Addr</text>
+
+          <!-- Page table -->
+          <rect x="190" y="40" width="140" height="160" rx="6" fill="#1e293b" stroke="#3f8cff" stroke-width="1.5"/>
+          <text x="260" y="62" text-anchor="middle" fill="#93c5fd" font-family="Syne" font-size="13" font-weight="700">Page Table</text>
+          <line x1="190" y1="70" x2="330" y2="70" stroke="#3f8cff" stroke-width="1" opacity="0.5"/>
+          <text x="218" y="90" fill="#9ca3af" font-family="DM Mono" font-size="11">Page 0 → 5</text>
+          <text x="218" y="112" fill="#9ca3af" font-family="DM Mono" font-size="11">Page 1 → 2</text>
+          <text x="218" y="134" fill="#9ca3af" font-family="DM Mono" font-size="11">Page 2 → 8</text>
+          <text x="218" y="156" fill="#9ca3af" font-family="DM Mono" font-size="11">Page 3 → 1</text>
+          <text x="218" y="178" fill="#9ca3af" font-family="DM Mono" font-size="11">...</text>
+
+          <!-- Physical Memory -->
+          <rect x="430" y="20" width="100" height="220" rx="6" fill="#0f172a" stroke="#22d3a5" stroke-width="1.5"/>
+          <text x="480" y="40" text-anchor="middle" fill="#6ee7d5" font-family="Syne" font-size="11" font-weight="700">Physical Mem</text>
+          <line x1="430" y1="48" x2="530" y2="48" stroke="#22d3a5" stroke-width="0.5" opacity="0.5"/>
+          <text x="480" y="68" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="10">Frame 0</text>
+          <line x1="430" y1="80" x2="530" y2="80" stroke="#334155" stroke-width="0.5"/>
+          <text x="480" y="98" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="10">Frame 1 ←P3</text>
+          <line x1="430" y1="110" x2="530" y2="110" stroke="#334155" stroke-width="0.5"/>
+          <text x="480" y="128" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="10">Frame 2 ←P1</text>
+          <line x1="430" y1="140" x2="530" y2="140" stroke="#334155" stroke-width="0.5"/>
+          <text x="480" y="162" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="10">Frame 3</text>
+          <line x1="430" y1="175" x2="530" y2="175" stroke="#334155" stroke-width="0.5"/>
+          <text x="480" y="198" text-anchor="middle" fill="#6ee7d5" font-family="DM Mono" font-size="10">Frame 5 ←P0</text>
+          <line x1="430" y1="210" x2="530" y2="210" stroke="#334155" stroke-width="0.5"/>
+
+          <!-- Arrows -->
+          <line x1="120" y1="105" x2="188" y2="105" stroke="#7c6bff" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="330" y1="105" x2="428" y2="105" stroke="#22d3a5" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <text x="155" y="98" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="9">page# | offset</text>
+          <text x="378" y="98" text-anchor="middle" fill="#9ca3af" font-family="DM Mono" font-size="9">frame# | offset</text>
+        </svg>
+        <div class="diagram-caption">Fig 3.1 — Paging: Logical address (page# + offset) → Page Table → Physical address (frame# + offset)</div>
+      </div>
+
+      <div class="key-points">
+        <div class="kp-item">Eliminates external fragmentation. Internal fragmentation in the last page of each process.</div>
+        <div class="kp-item">Logical address = page number + page offset. Physical address = frame number + offset.</div>
+        <div class="kp-item"><strong>TLB (Translation Lookaside Buffer):</strong> A hardware cache for page table entries. Speeds up address translation.</div>
+      </div>
+
+      <h3>Segmentation</h3>
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>Segmentation</strong> is a memory management scheme that supports the user's view of memory, where a program is a collection of segments — main program, procedures, stack, symbol table, arrays.
+      </div>
+      <div class="key-points">
+        <div class="kp-item">Logical address = segment number + offset.</div>
+        <div class="kp-item">Segment table: maps 2D logical addresses to 1D physical addresses.</div>
+        <div class="kp-item">Each segment table entry has <em>base</em> (physical start) and <em>limit</em> (segment length).</div>
+        <div class="kp-item">Segments can grow/shrink. But causes external fragmentation.</div>
+        <div class="kp-item">Many systems use <strong>segmentation with paging</strong> (Intel x86 architecture).</div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="u3-virtual">
+      <h2 class="topic-title">3.3 Virtual Memory & Page Replacement</h2>
+
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>Virtual Memory</strong> is a technique that provides an illusion to users of having a very large main memory. It separates the user logical memory from physical memory. This allows the execution of processes that are not completely in memory.
+      </div>
+
+      <h3>Demand Paging</h3>
+      <p>A virtual memory system is typically implemented using <strong>Demand Paging</strong>. In demand paging, pages are loaded into memory only when they are needed (demanded) during program execution. Pages that are never accessed are never loaded into physical memory.</p>
+      
+      <h4>Page Fault Handling</h4>
+      <p>If a process tries to access a page that was not brought into memory, a <strong>page fault</strong> occurs. The OS must handle this trap:</p>
+      <ol>
+        <li>Check the internal table (usually kept with the PCB) for this process to determine if the reference was valid or an invalid memory access.</li>
+        <li>If invalid, terminate the process. If valid, but the page is not in memory (page fault), we must bring it in.</li>
+        <li>Find a free frame in physical memory.</li>
+        <li>Schedule a disk operation to read the desired page into the newly allocated frame.</li>
+        <li>When disk read is complete, modify the internal table and the page table (set validation bit to <em>v</em>).</li>
+        <li>Restart the instruction that was interrupted by the trap. The process can now access the page as though it had always been in memory.</li>
+      </ol>
+      <div class="key-points">
+        <div class="kp-item"><strong>Pure demand paging:</strong> Never bring a page into memory until it is referenced. Execution begins with no pages in memory.</div>
+        <div class="kp-item"><strong>Locality of Reference:</strong> Programs tend to access a localized set of pages (due to loops, sequential code, arrays). This keeps the page fault rate acceptable.</div>
+      </div>
+
+      <h3>Page Replacement Algorithms</h3>
+      <p>When a page fault occurs and no free frames are available in physical memory, the OS must select a <em>victim page</em> to evict (write it to disk and remove it from memory) to make room for the new page. The goal is to minimize the number of page faults.</p>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>1. FIFO (First-In-First-Out)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Replace the oldest page in memory. Maintained via a FIFO queue.</p>
+        <div class="code-block">
+Reference string: 7 0 1 2 0 3 0 4 2 3 0 3 2 | 3 frames
+Frames: [7,0,1] → page fault on 2: replace 7 → [2,0,1] ...
+Total page faults: 15</div>
+        <div class="key-points">
+          <div class="kp-item"><strong>Belady's Anomaly:</strong> For some page replacement algorithms (like FIFO), increasing the number of page frames results in an <em>increase</em> in the number of page faults. This goes against intuition.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>2. Optimal Page Replacement (OPT)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Replace the page that will not be used for the longest period of time in the future. Requires knowledge of the future reference string.</p>
+        <div class="key-points">
+          <div class="kp-item">It is impossible to implement in practice because the OS cannot predict future memory accesses.</div>
+          <div class="kp-item">Used as a benchmark to measure the performance of other practical algorithms. It guarantees the lowest possible page fault rate.</div>
+        </div>
+      </div>
+
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>3. LRU (Least Recently Used)</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p><strong>Concept:</strong> Approximates the optimal algorithm by looking backward in time instead of forward. It replaces the page that has not been used for the longest period of time.</p>
+        <div class="key-points">
+          <div class="kp-item">Very good performance, widely used in practice. Does not suffer from Belady's Anomaly.</div>
+          <div class="kp-item"><strong>Implementation:</strong> Requires substantial hardware assistance. Two common methods:
+            <br>- <em>Counters:</em> Keep a time-of-use register for each page table entry.
+            <br>- <em>Stack:</em> Keep a stack of page numbers. When a page is referenced, move it to the top. The bottom page is the LRU.</div>
+        </div>
+      </div>
+
+      <h3>Thrashing</h3>
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>Thrashing</strong> is a state where a process spends more time paging (swapping pages in and out of disk) than executing instructions. This severely degrades system performance.
+      </div>
+      <p><strong>Cause:</strong> If a process does not have "enough" frames (fewer than its actively used pages), it will quickly page-fault. It must replace a page it will need again soon, leading to another page fault shortly after. CPU utilization drops drastically. The OS might respond by increasing the degree of multiprogramming (bringing in more processes), which makes the problem worse.</p>
+      <p><strong>Solution:</strong> Use the <strong>Working Set Model</strong>. The working set is the set of pages in the most recent Δ page references. The OS ensures each process gets enough frames to hold its working set. If total demand exceeds total free frames, suspend one of the processes.</p>
+    </section>
+
+    <section class="topic-section" id="u3-files">
+      <h2 class="topic-title">3.4 File Management</h2>
+
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        A <strong>file</strong> is a named collection of related data stored on secondary storage. It is the smallest allotment of logical secondary storage; data cannot be written to secondary storage unless it is within a file.
+      </div>
+
+      <h3>File Attributes & Operations</h3>
+      <p>A file has attributes that vary from one OS to another, including: Name, Identifier (unique tag), Type, Location (pointer to device/blocks), Size, Protection (access control), and Time/Date/User metadata.</p>
+      <p>Fundamental file operations provided by the OS include: Creating, Writing, Reading, Repositioning (seeking within the file), Deleting, and Truncating.</p>
+      <p>The OS maintains an <strong>open-file table</strong> containing information about all open files to speed up access.</p>
+
+      <h3>Access Methods</h3>
+      <div class="key-points">
+        <div class="kp-item"><strong>Sequential Access:</strong> Information is processed in order, one record after another. Based on the magnetic tape model. Most common access method.</div>
+        <div class="kp-item"><strong>Direct Access (Random Access):</strong> A file is made up of fixed-length logical records that allow programs to read and write records rapidly in no particular order. Essential for databases.</div>
+        <div class="kp-item"><strong>Indexed Access:</strong> Creates an index for the file. To find a record, first search the index, then use the pointer to access the file directly. Used for very large files.</div>
+      </div>
+
+      <h3>Directory Structure</h3>
+      <p>The directory is a symbol table that translates file names into their directory entries. There are several logical structures:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Structure</th><th>Description</th><th>Pros & Cons</th></tr></thead>
+          <tbody>
+            <tr><td>Single-Level Directory</td><td>All files are contained in the same directory.</td><td>Pro: Simple. Con: Naming conflicts, no categorization (bad for multi-user).</td></tr>
+            <tr><td>Two-Level Directory</td><td>Each user has their own User File Directory (UFD). Master File Directory (MFD) indexes users.</td><td>Pro: Solves name collision between users. Con: Still no grouping within a user's directory.</td></tr>
+            <tr><td>Tree-Structured Directory</td><td>Directory has a tree shape. Each directory can contain files or subdirectories.</td><td>Pro: Efficient searching, natural grouping. The standard in modern OS (UNIX, Windows).</td></tr>
+            <tr><td>Acyclic-Graph Directory</td><td>Tree structure with the ability to share files/directories across different branches (using links).</td><td>Pro: Avoids duplication. Con: Dangling pointers if original file is deleted.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>File Allocation Methods</h3>
+      <p>How do we allocate disk blocks to files so that disk space is utilized effectively and files can be accessed quickly?</p>
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>1. Contiguous Allocation</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p>Each file occupies a set of contiguous blocks on the disk. The directory entry for each file indicates the address of the starting block and the length.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> Very fast access (minimal disk arm movement). Supports both sequential and direct access.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> External fragmentation (wasted space between files). Difficult to predict file size in advance or allow a file to grow dynamically.</div>
+        </div>
+      </div>
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>2. Linked Allocation</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p>Solves external fragmentation. Each file is a linked list of disk blocks; the blocks may be scattered anywhere on the disk. The directory contains a pointer to the first and last blocks. Each block contains a pointer to the next block.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> No external fragmentation. File can grow easily as long as there are free blocks.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> Does not support direct access efficiently (must traverse list from beginning). Pointer overhead per block. Reliability issues (if one pointer is corrupted, the rest of the file is lost).</div>
+          <div class="kp-item"><strong>FAT (File Allocation Table):</strong> An important variation used in MS-DOS/Windows. A section of disk at the beginning is set aside to contain the table of pointers. Allows for faster traversal and some random access.</div>
+        </div>
+      </div>
+      <div class="collapsible" onclick="toggleCollapse(this)">
+        <span>3. Indexed Allocation</span><span class="coll-icon">+</span>
+      </div>
+      <div class="coll-body">
+        <p>Solves the direct access problem of linked allocation by bringing all the pointers together into one location: the <strong>index block</strong>. Each file has its own index block, which is an array of disk-block addresses.</p>
+        <div class="key-points">
+          <div class="kp-item"><strong>Advantages:</strong> Supports direct access. No external fragmentation.</div>
+          <div class="kp-item"><strong>Disadvantages:</strong> Overhead of the index block (wastes a block even for tiny 1-block files). </div>
+          <div class="kp-item"><strong>Mechanism for Large Files:</strong> UNIX uses a combined scheme (inodes) with direct blocks, and single, double, and triple indirect blocks to support massive files.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="u3-device">
+      <h2 class="topic-title">3.5 Device Management & I/O Systems</h2>
+
+      <p>The OS must manage and control all I/O devices (like disks, keyboards, mice, screens, and network cards) to ensure efficient and reliable operation. This is done through the I/O subsystem.</p>
+
+      <h3>Hardware and Software Components</h3>
+      <p><strong>Device Controller:</strong> The electronic hardware component associated with a device. It operates the device and manages data transfers. Contains local buffer storage and registers.</p>
+      <p><strong>Device Driver:</strong> The software module that talks to the device controller. It abstracts hardware details and provides a uniform interface to the OS kernel. For every device controller, there is a specific device driver.</p>
+
+      <h3>I/O Data Transfer Techniques</h3>
+      <p>How does the CPU communicate with the device controller to perform an I/O operation?</p>
+      <div class="key-points">
+        <div class="kp-item"><strong>1. Programmed I/O (Polling):</strong> The CPU initiates an I/O operation and continuously checks (polls) the device status register until the operation is complete. 
+          <br><em>Disadvantage:</em> Wastes huge amounts of CPU cycles (busy waiting) that could be used for other processes.</div>
+        <div class="kp-item"><strong>2. Interrupt-Driven I/O:</strong> The CPU initiates the I/O request and then goes to do other work (executing other processes). When the device controller completes the operation, it sends a hardware interrupt signal to the CPU. The CPU executes an Interrupt Service Routine (ISR) to process the data, then resumes its previous task.
+          <br><em>Advantage:</em> CPU is not tied up waiting for slow I/O devices.</div>
+        <div class="kp-item"><strong>3. Direct Memory Access (DMA):</strong> Used for high-speed devices that transfer large blocks of data (like disk drives). A special hardware controller (DMA Controller) takes over the bus and transfers a block of data directly between the device and main memory, without CPU intervention. 
+          <br><em>Mechanism:</em> CPU gives the DMA controller the starting address, word count, and direction (R/W). CPU does other work. DMA controller interrupts the CPU only when the <em>entire block</em> transfer is complete. Extremely efficient.</div>
+      </div>
+    </section>
+
+    <!-- Unit III Exam Qs -->
+    <section class="topic-section exam-section" id="u3-exam">
+      <h2 class="topic-title">📋 Unit III — Frequently Asked Exam Questions</h2>
+      <div class="exam-list">
+        <div class="exam-q"><span class="eq-num">Q1</span> Explain paging in memory management. How does address translation occur? <span class="eq-marks">[10 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q2</span> What is virtual memory? Explain demand paging and page fault handling. <span class="eq-marks">[10 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q3</span> Explain FIFO, LRU, and Optimal page replacement algorithms with examples. <span class="eq-marks">[12 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q4</span> Differentiate between contiguous, linked, and indexed file allocation methods. <span class="eq-marks">[10 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q5</span> Explain the directory structure used in operating systems. <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q6</span> What is DMA? How does it improve I/O efficiency? Compare with interrupt-driven I/O. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q7</span> Explain internal and external fragmentation. How does paging solve external fragmentation? <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q8</span> What is Thrashing? Explain the Working Set Model as a solution. <span class="eq-marks">[6 marks]</span></div>
+      </div>
+      <div class="summary-box">
+        <div class="sum-title">⚡ Quick Revision — Unit III</div>
+        <ul>
+          <li>Paging: eliminates external fragmentation; logical addr = page# + offset; physical = frame# + offset.</li>
+          <li>Virtual memory: run processes larger than RAM; demand paging = load on access.</li>
+          <li>Page replacement: FIFO (Belady's anomaly), OPT (benchmark), LRU (best practical).</li>
+          <li>File allocation: Contiguous (fast, fragmentation), Linked (no frag, no random access), Indexed (best for UNIX).</li>
+          <li>I/O: Polling < Interrupt-driven < DMA (most efficient for bulk transfer).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         UNIT IV
+    ═══════════════════════════════════════════════ -->
+    <div class="unit-header" id="unit-4">
+      <div class="unit-number">Unit IV</div>
+      <div class="unit-title-main">Introduction to Linux</div>
+    </div>
+
+    <section class="topic-section" id="u4-intro">
+      <h2 class="topic-title">4.1 Introduction & Evolution of Linux</h2>
+
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        <strong>Linux</strong> is a free, open-source, Unix-like operating system kernel first released in 1991 by <em>Linus Torvalds</em>. It is the kernel of many OS distributions (Ubuntu, Fedora, Debian, CentOS, Android).
+      </div>
+
+      <h3>Evolution of Linux</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Year</th><th>Event</th></tr></thead>
+          <tbody>
+            <tr><td>1969</td><td>UNIX developed at AT&T Bell Labs by Ken Thompson & Dennis Ritchie.</td></tr>
+            <tr><td>1983</td><td>Richard Stallman starts GNU Project — free software tools for a free OS.</td></tr>
+            <tr><td>1987</td><td>Andrew Tanenbaum creates MINIX — a teaching OS based on UNIX.</td></tr>
+            <tr><td>1991</td><td>Linus Torvalds (21, Finnish student) releases Linux 0.01 kernel. Posted to comp.os.minix newsgroup.</td></tr>
+            <tr><td>1992</td><td>Linux licensed under GPL (GNU General Public License) — free and open source.</td></tr>
+            <tr><td>1994</td><td>Linux 1.0 released with network support.</td></tr>
+            <tr><td>1996</td><td>Linux 2.0 — SMP (multi-processor) support. Tux the penguin adopted as mascot.</td></tr>
+            <tr><td>2003–now</td><td>Linux 2.6, 3.x, 4.x, 5.x, 6.x — enterprise features, containers (cgroups), eBPF, etc.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="key-points">
+        <div class="kp-item">Linux is the kernel; the full OS is GNU/Linux.</div>
+        <div class="kp-item">Android runs on a modified Linux kernel — Linux powers >90% of mobile devices.</div>
+        <div class="kp-item">Linux runs on >90% of the world's top 500 supercomputers.</div>
+      </div>
+    </section>
+
+    <section class="topic-section" id="u4-arch">
+      <h2 class="topic-title">4.2 Linux Architecture</h2>
+
+      <!-- Linux Architecture Diagram -->
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+          <!-- Layers from top to bottom -->
+          <rect x="30" y="20" width="560" height="50" rx="8" fill="#7c6bff" opacity="0.2" stroke="#7c6bff" stroke-width="1.5"/>
+          <text x="310" y="50" text-anchor="middle" fill="#c5b9ff" font-family="Syne" font-size="14" font-weight="700">USER SPACE — Applications (bash, gcc, firefox, python)</text>
+
+          <rect x="30" y="85" width="560" height="50" rx="8" fill="#3f8cff" opacity="0.15" stroke="#3f8cff" stroke-width="1.5"/>
+          <text x="310" y="115" text-anchor="middle" fill="#93c5fd" font-family="Syne" font-size="14" font-weight="700">GNU C LIBRARY (glibc) — System Call Interface</text>
+
+          <!-- Kernel box -->
+          <rect x="30" y="148" width="560" height="130" rx="8" fill="#0f172a" stroke="#22d3a5" stroke-width="2"/>
+          <text x="310" y="168" text-anchor="middle" fill="#6ee7d5" font-family="Syne" font-size="13" font-weight="700">LINUX KERNEL</text>
+
+          <rect x="50" y="178" width="110" height="40" rx="5" fill="#22d3a5" opacity="0.12" stroke="#22d3a5" stroke-width="1"/>
+          <text x="105" y="203" text-anchor="middle" fill="#6ee7d5" font-family="DM Mono" font-size="10">Process Mgmt</text>
+
+          <rect x="175" y="178" width="110" height="40" rx="5" fill="#f97316" opacity="0.12" stroke="#f97316" stroke-width="1"/>
+          <text x="230" y="203" text-anchor="middle" fill="#fdba74" font-family="DM Mono" font-size="10">Memory Mgmt</text>
+
+          <rect x="300" y="178" width="110" height="40" rx="5" fill="#ec4899" opacity="0.12" stroke="#ec4899" stroke-width="1"/>
+          <text x="355" y="203" text-anchor="middle" fill="#f9a8d4" font-family="DM Mono" font-size="10">File System (VFS)</text>
+
+          <rect x="425" y="178" width="148" height="40" rx="5" fill="#a78bfa" opacity="0.12" stroke="#a78bfa" stroke-width="1"/>
+          <text x="499" y="203" text-anchor="middle" fill="#c4b5fd" font-family="DM Mono" font-size="10">Network Stack</text>
+
+          <rect x="50" y="228" width="110" height="40" rx="5" fill="#facc15" opacity="0.1" stroke="#facc15" stroke-width="1"/>
+          <text x="105" y="253" text-anchor="middle" fill="#fde68a" font-family="DM Mono" font-size="10">Device Drivers</text>
+
+          <rect x="175" y="228" width="110" height="40" rx="5" fill="#34d399" opacity="0.1" stroke="#34d399" stroke-width="1"/>
+          <text x="230" y="253" text-anchor="middle" fill="#6ee7b7" font-family="DM Mono" font-size="10">IPC</text>
+
+          <rect x="300" y="228" width="273" height="40" rx="5" fill="#60a5fa" opacity="0.1" stroke="#60a5fa" stroke-width="1"/>
+          <text x="436" y="253" text-anchor="middle" fill="#93c5fd" font-family="DM Mono" font-size="10">Security (SELinux, AppArmor)</text>
+
+          <!-- Hardware -->
+          <rect x="30" y="295" width="560" height="40" rx="8" fill="#f97316" opacity="0.15" stroke="#f97316" stroke-width="1.5"/>
+          <text x="310" y="320" text-anchor="middle" fill="#fdba74" font-family="Syne" font-size="14" font-weight="700">HARDWARE — CPU · RAM · Disk · Network · Peripherals</text>
+
+          <!-- Arrows -->
+          <line x1="310" y1="70" x2="310" y2="85" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="310" y1="135" x2="310" y2="148" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="310" y1="278" x2="310" y2="295" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+        </svg>
+        <div class="diagram-caption">Fig 4.1 — Linux Architecture: User Space → glibc → Kernel Subsystems → Hardware</div>
+      </div>
+
+      <h3>Linux Kernel</h3>
+      <p>The Linux kernel is a <strong>monolithic kernel</strong> with modular design. It runs in kernel mode and provides all core services. Loadable Kernel Modules (LKMs) allow drivers and features to be added/removed at runtime without rebooting.</p>
+    </section>
+
+    <section class="topic-section" id="u4-fs">
+      <h2 class="topic-title">4.3 Linux File System</h2>
+
+      <div class="def-box">
+        <div class="def-label">Core Principle</div>
+        In Linux, <strong>everything is a file</strong> — regular files, directories, devices (keyboards, hard drives), sockets, and pipes are all represented as files in the file system. This provides a unified interface for applications.
+      </div>
+
+      <h3>Linux Directory Hierarchy (FHS)</h3>
+      <p>The Filesystem Hierarchy Standard (FHS) defines the structure and directory contents in Linux distributions. It starts from the root directory <code>/</code>.</p>
+      <div class="code-block">
+/               Root directory — top of filesystem tree
+├── /bin        Essential user command binaries (ls, cp, mv, cat)
+├── /sbin       System binaries intended for root user (fdisk, reboot)
+├── /etc        System-wide configuration files (fstab, passwd)
+├── /home       Home directories for users (/home/gaurav)
+├── /root       Home directory for the root superuser
+├── /var        Variable data (logs in /var/log, spool, databases)
+├── /tmp        Temporary files (cleared on reboot)
+├── /usr        User programs and data (secondary hierarchy)
+│   ├── /usr/bin    Most user commands
+│   └── /usr/lib    Libraries for /usr/bin
+├── /dev        Device files (sda, tty)
+├── /proc       Virtual FS — real-time process and kernel info
+├── /sys        Virtual FS — hardware/driver info
+├── /lib        Shared libraries needed by /bin and /sbin
+└── /mnt        Mount points for temporary external filesystems</div>
+
+      <h3>Inode (Index Node)</h3>
+      <div class="def-box">
+        <div class="def-label">Definition</div>
+        An <strong>inode</strong> is a foundational data structure in the Linux file system (ext4). It stores metadata about a file or directory—everything <em>except</em> the filename and the actual data content.
+      </div>
+      <div class="key-points">
+        <div class="kp-item"><strong>Uniqueness:</strong> Every file/directory is uniquely identified by an inode number within a filesystem.</div>
+        <div class="kp-item"><strong>Stored Information:</strong> File type, permissions (rwxr-xr-x), owner (UID) and group (GID), file size, timestamps (access time, modification time, change time), link count, and pointers to the physical data blocks on disk.</div>
+        <div class="kp-item"><strong>Directory Entries:</strong> A directory is just a special file that contains a list of mappings between filenames and their corresponding inode numbers.</div>
+        <div class="kp-item"><strong>Commands:</strong> <code>ls -i</code> shows inode numbers; <code>stat filename</code> shows full inode metadata.</div>
+      </div>
+
+      <h3>Links: Hard Links vs Soft (Symbolic) Links</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>Hard Link</th><th>Soft (Sym) Link</th></tr></thead>
+          <tbody>
+            <tr><td>Definition</td><td>An additional directory entry pointing to the same inode.</td><td>A special file that contains the path to another file.</td></tr>
+            <tr><td>Inodes</td><td>Shares the exact same inode as the original.</td><td>Has its own unique inode.</td></tr>
+            <tr><td>Cross-Filesystem</td><td>Cannot span across different filesystems.</td><td>Can point to files on different filesystems.</td></tr>
+            <tr><td>Deletion</td><td>Data remains until <em>all</em> hard links (link count = 0) are deleted.</td><td>If the original is deleted, the symlink becomes a "dangling" link.</td></tr>
+            <tr><td>Command</td><td><code>ln target linkname</code></td><td><code>ln -s target linkname</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Superblock</h3>
+      <p>The <strong>superblock</strong> is a critical data structure stored at the beginning of a filesystem partition. It contains metadata about the <em>entire filesystem</em>.</p>
+      <div class="key-points">
+        <div class="kp-item">Information stored: filesystem type (e.g., ext4), total size, number of free blocks, free inodes, block size, and filesystem state (clean/dirty).</div>
+        <div class="kp-item">If the superblock is corrupted, the OS cannot mount or read the filesystem. For safety, the OS keeps multiple backup copies of the superblock scattered across the disk.</div>
+      </div>
+
+      <h3>Mounting and Unmounting</h3>
+      <p>Before a Linux system can use a formatted partition or external drive, it must be attached to the existing filesystem tree. This process is called <strong>mounting</strong>, and the directory where it is attached is the <em>mount point</em>.</p>
+      <div class="code-block">
+# Mount a USB drive (sdb1) at /mnt/usb
+mount /dev/sdb1 /mnt/usb
+
+# Unmount the device (ensure no processes are using it)
+umount /mnt/usb
+
+# View all currently mounted filesystems
+df -h</div>
+      <p>The file <code>/etc/fstab</code> (File System Table) contains instructions that tell the OS which filesystems to mount automatically at boot time.</p>
+    </section>
+
+    <section class="topic-section" id="u4-cmds">
+      <h2 class="topic-title">4.4 Essential Linux Commands & Shell Scripts</h2>
+
+      <h3>Internal vs External Commands</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>Internal Commands</th><th>External Commands</th></tr></thead>
+          <tbody>
+            <tr><td>Location</td><td>Built into the shell (bash)</td><td>Separate executable files on disk</td></tr>
+            <tr><td>Process</td><td>No child process created</td><td>Shell creates a child process (fork/exec)</td></tr>
+            <tr><td>Speed</td><td>Faster</td><td>Slower (disk access needed)</td></tr>
+            <tr><td>Examples</td><td>cd, echo, pwd, exit, alias, export, source, read, set, type</td><td>ls, cp, mv, rm, cat, grep, find, awk, sed, ps, top</td></tr>
+            <tr><td>Check with</td><td><code>type cd</code> → "cd is a shell builtin"</td><td><code>type ls</code> → "/bin/ls"</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Essential Commands Reference</h3>
+      <div class="code-block">
+FILE & DIRECTORY OPERATIONS
+ls -la          List all files with permissions and hidden files
+pwd             Print working directory
+cd /path        Change directory
+mkdir dir       Create directory
+rmdir dir       Remove empty directory
+rm -rf dir      Remove directory and all contents (caution!)
+cp src dst      Copy file
+mv src dst      Move/rename file
+touch file      Create empty file or update timestamp
+cat file        Display file contents
+less / more     Page through file contents
+head -n 5 file  First 5 lines
+tail -n 5 file  Last 5 lines; tail -f = follow (live logs)
+
+FILE PERMISSIONS
+chmod 755 file  rwxr-xr-x (owner: full; others: read+exec)
+chmod u+x file  Add execute for user
+chown user file Change file owner
+chgrp grp file  Change file group
+umask 022       Default permission mask
+
+SEARCHING & FILTERING
+grep "text" file     Search for pattern in file
+grep -r "text" dir   Recursive search
+find / -name "*.txt" Find files by name
+find . -type f -size +10M  Find files > 10MB
+awk '{print $1}' f   Print first column
+sed 's/old/new/g' f  Replace text in file
+
+PROCESS MANAGEMENT
+ps aux          Show all running processes
+top             Interactive process viewer
+htop            Better interactive viewer
+kill PID        Send SIGTERM to process
+kill -9 PID     Force kill (SIGKILL)
+killall name    Kill all processes by name
+bg / fg         Send job to background/foreground
+jobs            List background jobs
+nice / renice   Set process priority
+
+SYSTEM INFORMATION
+uname -a        Kernel and system info
+df -h           Disk usage (human readable)
+du -sh dir      Directory size
+free -h         Memory usage
+uptime          System uptime and load average
+who / w         Who is logged in
+id              Current user and groups
+
+NETWORKING
+ifconfig / ip a  Show IP addresses
+ping host        Test connectivity
+ssh user@host    Remote login
+scp file user@host:path  Secure copy
+wget URL         Download file
+curl URL         Transfer data (APIs)
+netstat -tuln    Show listening ports
+
+PACKAGE MANAGEMENT (Debian/Ubuntu)
+sudo apt update          Update package list
+sudo apt install pkg     Install package
+sudo apt remove pkg      Remove package
+sudo apt upgrade         Upgrade all packages</div>
+
+      <h3>Shell Scripting</h3>
+      <p>A <strong>shell script</strong> is a text file containing a sequence of shell commands. It starts with a <em>shebang</em> line indicating the interpreter.</p>
+      <div class="code-block">
+#!/bin/bash
+# This is a comment
+
+# Variables
+NAME="Gaurav"
+echo "Hello, $NAME"
+
+# User input
+read -p "Enter a number: " NUM
+
+# Arithmetic
+RESULT=$((NUM * 2))
+echo "Double: $RESULT"
+
+# Conditionals
+if [ $NUM -gt 10 ]; then
+    echo "Greater than 10"
+elif [ $NUM -eq 10 ]; then
+    echo "Equal to 10"
+else
+    echo "Less than 10"
+fi
+
+# For loop
+for i in 1 2 3 4 5; do
+    echo "Item $i"
+done
+
+# While loop
+COUNT=1
+while [ $COUNT -le 5 ]; do
+    echo "Count: $COUNT"
+    COUNT=$((COUNT + 1))
+done
+
+# Function
+greet() {
+    echo "Hello, $1!"   # $1 = first argument
+}
+greet "World"
+
+# Arrays
+FRUITS=("apple" "banana" "mango")
+echo "${FRUITS[0]}"       # apple
+echo "${#FRUITS[@]}"      # 3 (length)</div>
+
+      <h3>Script Permissions & Execution</h3>
+      <div class="code-block">
+chmod +x script.sh   # Make executable
+./script.sh          # Run script
+bash script.sh       # Run with bash explicitly
+sh script.sh         # Run with sh</div>
+    </section>
+
+    <section class="topic-section" id="u4-kernel">
+      <h2 class="topic-title">4.5 Linux Kernel & Process Management</h2>
+
+      <h3>The Linux Kernel</h3>
+      <p>The Linux kernel is a <strong>monolithic kernel</strong> — all OS services run in a single protected address space (kernel space) for maximum performance. However, it incorporates a modular design. Key subsystems include:</p>
+      <div class="key-points">
+        <div class="kp-item"><strong>Process Scheduler:</strong> Modern Linux uses the Completely Fair Scheduler (CFS). It uses a red-black tree to track process execution times, ensuring that CPU time is distributed fairly without the overhead of tracking complex heuristics.</div>
+        <div class="kp-item"><strong>Memory Manager:</strong> Handles paging, swapping, and virtual memory.</div>
+        <div class="kp-item"><strong>Virtual File System (VFS):</strong> An abstraction layer that allows the Linux kernel to support multiple different file systems (ext4, NTFS, FAT32) simultaneously using a common system call interface.</div>
+        <div class="kp-item"><strong>Loadable Kernel Modules (LKMs):</strong> Allows drivers and features to be dynamically added to or removed from the kernel at runtime without rebooting the system.</div>
+      </div>
+
+      <h3>Process Management in Linux</h3>
+      <div class="def-box">
+        <div class="def-label">Key Concept</div>
+        In Linux, each process is represented by a large data structure called <code>task_struct</code> (the Linux equivalent of a PCB). All processes form a hierarchical tree rooted at the <code>init</code> process (PID 1, nowadays implemented by <code>systemd</code>).
+      </div>
+
+      <h3>Creating Processes: fork() and exec()</h3>
+      <p>Linux separates process creation and program execution into two distinct system calls:</p>
+      <div class="code-block">
+1. fork()
+   - Creates an exact duplicate of the calling parent process.
+   - The new process is the "child" and gets a new unique PID.
+   - Returns 0 to the child process, and the child's PID to the parent.
+
+2. exec() (e.g., execve)
+   - Replaces the current process image (memory space) with a new program.
+   - Typically, a shell uses fork() to create a child, and then the child calls exec() to run a new command.
+
+3. wait()
+   - The parent process calls wait() to pause until the child finishes executing. 
+   - This reaps the child's exit status and prevents zombie processes.
+
+4. exit()
+   - Terminates the current process and returns an exit status (0 for success) to the parent.</div>
+
+      <h3>Process Types in Linux</h3>
+      <div class="key-points">
+        <div class="kp-item"><strong>Foreground Process:</strong> Runs in the terminal and requires user interaction. The shell waits for it to complete before giving back the prompt.</div>
+        <div class="kp-item"><strong>Background Process:</strong> Runs independently of the terminal. Started by appending an <code>&amp;</code> to the command. The shell does not wait for it to finish.</div>
+        <div class="kp-item"><strong>Daemon Process:</strong> A background service process that runs continuously, with no controlling terminal. Often handles system tasks (e.g., <code>sshd</code> for SSH, <code>httpd</code> for web). Typically spawned by the init system.</div>
+        <div class="kp-item"><strong>Zombie Process:</strong> A process that has completed execution (via <code>exit</code>) but its entry still exists in the process table because its parent hasn't called <code>wait()</code> yet. Shown as <code>&lt;defunct&gt;</code> in process lists.</div>
+        <div class="kp-item"><strong>Orphan Process:</strong> A process whose parent has terminated or crashed. Orphan processes are automatically adopted by the <code>init</code> process (PID 1).</div>
+      </div>
+
+      <h3>Process Management Commands</h3>
+      <div class="code-block">
+ps -ef           Show all running processes in full format
+ps aux           Show all processes (BSD format)
+pstree           Show the process hierarchy as a tree
+top / htop       Real-time interactive process and resource monitors
+kill -9 PID      Forcefully terminate a process (sends SIGKILL)
+nice / renice    Adjust the scheduling priority of a process</div>
+
+kill -SIGCONT PID  Resume a process
+nohup cmd &      Run cmd immune to hangup (continues after logout)
+nice -n 10 cmd   Run cmd with lower priority (nice value +10)
+renice -5 PID    Increase priority of running process</div>
+
+      <h3>Linux Signals</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Signal</th><th>Number</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>SIGHUP</td><td>1</td><td>Hangup — terminal closed or daemon reload</td></tr>
+            <tr><td>SIGINT</td><td>2</td><td>Interrupt — Ctrl+C</td></tr>
+            <tr><td>SIGKILL</td><td>9</td><td>Kill — cannot be caught or ignored</td></tr>
+            <tr><td>SIGSEGV</td><td>11</td><td>Segmentation fault</td></tr>
+            <tr><td>SIGTERM</td><td>15</td><td>Graceful termination request</td></tr>
+            <tr><td>SIGSTOP</td><td>19</td><td>Pause process — cannot be caught</td></tr>
+            <tr><td>SIGCHLD</td><td>17</td><td>Child process changed state</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Unit IV Exam Qs -->
+    <section class="topic-section exam-section" id="u4-exam">
+      <h2 class="topic-title">📋 Unit IV — Frequently Asked Exam Questions</h2>
+      <div class="exam-list">
+        <div class="exam-q"><span class="eq-num">Q1</span> Trace the evolution of Linux from UNIX to modern distributions. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q2</span> Draw and explain the Linux architecture with all layers. <span class="eq-marks">[10 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q3</span> What is an inode? What information does it store? Differentiate from superblock. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q4</span> Explain the Linux directory structure (FHS) with the purpose of each directory. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q5</span> Differentiate between internal and external shell commands with examples. <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q6</span> Write a shell script to: (a) find factorial of a number, (b) check if a number is prime. <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q7</span> Explain process management in Linux. What are fork(), exec(), and wait() system calls? <span class="eq-marks">[8 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q8</span> What are daemon processes, zombie processes, and orphan processes? <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q9</span> Explain mounting and unmounting in Linux. What is /etc/fstab? <span class="eq-marks">[6 marks]</span></div>
+        <div class="exam-q"><span class="eq-num">Q10</span> Explain at least 10 essential Linux commands with syntax and example. <span class="eq-marks">[10 marks]</span></div>
+      </div>
+      <div class="summary-box">
+        <div class="sum-title">⚡ Quick Revision — Unit IV</div>
+        <ul>
+          <li>Linux = kernel created by Linus Torvalds in 1991; licensed under GPL.</li>
+          <li>Architecture: User Apps → glibc → Kernel (Process/Memory/VFS/Network/Drivers) → Hardware.</li>
+          <li>Inode = file metadata (permissions, size, timestamps, data block pointers). NOT the filename.</li>
+          <li>Superblock = filesystem metadata (total size, free blocks, inode table location).</li>
+          <li>mount: attaches filesystem to directory. umount: detaches. /etc/fstab = auto-mount at boot.</li>
+          <li>Internal cmds: built into shell (cd, echo). External: separate programs (/bin/ls).</li>
+          <li>Processes: fork() = create copy; exec() = replace with new program; wait() = parent waits for child.</li>
+          <li>Daemon = background service (no terminal). Zombie = finished but PCB not cleaned. Orphan = parent died, adopted by init.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-title">Operating Systems — Complete Notes</div>
+        <div class="footer-sub">BCA Semester III · Rajasthan University · 2025</div>
+        <div class="footer-note">Study well. All the best for your exams! 🎯</div>
+      </div>
+    </footer>
+
+  </div><!-- /content -->
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
