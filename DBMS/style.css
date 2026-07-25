@@ -627,7 +627,7 @@ p code, li code {
 .overlay.show { display: block; }
 
 /* ---------------- Responsive ---------------- */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .app { grid-template-columns: 1fr; }
   .topbar { display: flex; }
   .sidebar {

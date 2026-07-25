@@ -27,7 +27,7 @@ function scrollTo(id) {
     const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top, behavior: 'smooth' });
     // Close sidebar on mobile
-    if (window.innerWidth < 900) {
+    if (window.innerWidth <= 1024) {
       document.getElementById('sidebar').classList.remove('open');
       const overlay = document.getElementById('overlay');
       if (overlay) overlay.classList.remove('visible');

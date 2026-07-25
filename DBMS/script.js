@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.nav-sub a').forEach(a => {
     a.addEventListener('click', () => {
-      if (window.innerWidth <= 900) closeSidebar();
+      if (window.innerWidth <= 1024) closeSidebar();
     });
   });
 

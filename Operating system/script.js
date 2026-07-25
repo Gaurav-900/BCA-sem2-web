@@ -81,7 +81,7 @@ sections.forEach(s => observer.observe(s));
 // ── Close sidebar on nav link click (mobile) ──
 navLinks.forEach(link => {
   link.addEventListener('click', () => {
-    if (window.innerWidth < 769) closeSidebar();
+    if (window.innerWidth <= 1024) closeSidebar();
   });
 });
 
