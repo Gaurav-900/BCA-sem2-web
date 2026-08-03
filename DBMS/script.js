@@ -117,4 +117,49 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  /* ---------- Search Functionality ---------- */
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      const units = document.querySelectorAll('.unit-section');
+
+      units.forEach(unit => {
+        let unitHasVisibleTopic = false;
+        const topics = unit.querySelectorAll('.topic');
+
+        topics.forEach(topic => {
+          const textContent = topic.textContent.toLowerCase();
+          if (textContent.includes(query)) {
+            topic.classList.remove('hidden');
+            unitHasVisibleTopic = true;
+            // Optionally open the topic if there is a search query
+            if (query.length > 0) {
+               topic.classList.add('open');
+            }
+          } else {
+            topic.classList.add('hidden');
+          }
+        });
+
+        // Hide unit if no topics match
+        if (unitHasVisibleTopic) {
+          unit.style.display = '';
+        } else {
+          unit.style.display = 'none';
+        }
+      });
+      
+      // Filter sidebar links
+      const navLinks = document.querySelectorAll('.nav-sub li');
+      navLinks.forEach(li => {
+        if (li.textContent.toLowerCase().includes(query)) {
+          li.style.display = '';
+        } else {
+          li.style.display = 'none';
+        }
+      });
+    });
+  }
+
 });
